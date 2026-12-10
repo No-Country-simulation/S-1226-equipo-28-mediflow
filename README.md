@@ -94,7 +94,7 @@ Partimos de una regla: **todo documento que entra es no confiable.** Un PDF pued
 
 **Cómo lo vamos a demostrar.** Armamos un set de documentos trampa: intentos de cambiar la clasificación, de sacar datos o de colar dosis peligrosas. Medimos cuántos ataques pasan sin defensas y cuántos con defensas, y comprobamos que los documentos normales se sigan procesando bien. Las pruebas corren con cada cambio. En el demo presentamos el informe con el antes y el después.
 
-**Marcos de referencia:** OWASP Top 10 para aplicaciones con LLM, NIST AI RMF y SAIF (Google). En protección de datos personales: Ley 25.326 (Argentina) y Ley 1581 de 2012 (Colombia).
+**Marcos de referencia:** OWASP Top 10 para aplicaciones con LLM y NIST AI RMF. En protección de datos personales: Ley 25.326 (Argentina) y Ley 1581 de 2012 (Colombia).
 
 El mapa de riesgos por etapa se arma cuando la arquitectura esté documentada. Va a vivir en `docs/seguridad/`.
 
@@ -102,10 +102,11 @@ El mapa de riesgos por etapa se arma cuando la arquitectura esté documentada. V
 
 | Persona | Rol en Scrum | Especialidad |
 |---|---|---|
-| Jerónimo Núñez | Product Owner · Equipo de desarrollo | Cybersecurity Engineer |
-| Andrés Sereno | Scrum Master · Equipo de desarrollo | AI Engineer |
-| Mario Mendoza | Planificación de Testing · Equipo de desarrollo | AI Engineer |
+| Jerónimo Núñez | Product Owner | Cybersecurity Engineer |
+| Andrés Sereno | Scrum Master | AI Engineer |
+| Mario Mendoza | Equipo de desarrollo | AI Engineer |
 
+Los tres formamos el equipo de desarrollo.
 
 - **Product Owner:** mantiene el backlog ordenado por prioridad, escribe las historias de usuario con sus criterios de aceptación y acepta o no lo que se entrega.
 - **Scrum Master:** cuida que el proceso funcione, facilita las reuniones y ayuda a destrabar obstáculos.
@@ -159,9 +160,11 @@ Plan acordado el 10 de diciembre. Se ajusta en cada review si hace falta.
 | Guardar objetos en OCI: subir JSON ficticios de forma automática a un bucket privado, descargarlos y comprobar que coincidan con el original | Jerónimo |
 | Tablero de Monday con el backlog e invitaciones | Andres |
 | Repositorio, README e invitaciones | Jerónimo |
-| Requerimientos funcionales y no funcionales, e historias de usuario | Jerónimo y Mario (Product Owner) |
+| Requerimientos funcionales y no funcionales, e historias de usuario | Jerónimo (Product Owner) |
 
 ## Reglas del repositorio
+
+El flujo completo, paso a paso, está en [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 - **Nadie sube directo a `main`.** Todo entra por pull request revisado por otra persona.
 - **Ramas:** `feat/…` para funciones nuevas, `fix/…` para correcciones, `docs/…` para documentación y `test/…` para pruebas. Ejemplo: `feat/extraccion-json`.
