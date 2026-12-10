@@ -1,0 +1,24 @@
+# Claves y credenciales: nunca se suben
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.oci/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Sistema y editores
+.DS_Store
+.vscode/
+.idea/
+
+# Datos locales de prueba
+data/local/
