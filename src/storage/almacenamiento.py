@@ -74,6 +74,16 @@ def _registrar(operacion: str, nombre_objeto: str, resultado: str, **extra: obje
     registro.info(json.dumps(evento, ensure_ascii=False))
 
 
+def _crear_detalles_enlace(**campos):
+    """Arma la solicitud de enlace con el modelo oficial de OCI.
+
+    Está separada para que las pruebas puedan reemplazarla sin instalar el SDK.
+    """
+    from oci.object_storage.models import CreatePreauthenticatedRequestDetails
+
+    return CreatePreauthenticatedRequestDetails(**campos)
+
+
 class AlmacenamientoSeguro:
     """Envoltorio del cliente de OCI con los controles de seguridad de MediFlow."""
 
@@ -138,13 +148,12 @@ class AlmacenamientoSeguro:
     def crear_enlace_temporal(self, nombre_objeto: str,
                               minutos: int = VENCIMIENTO_POR_DEFECTO_MINUTOS) -> str:
         """Criterio 4: enlace de solo lectura, para un único objeto, que vence."""
-        from oci.object_storage.models import CreatePreauthenticatedRequestDetails
-
+        # Primero se valida: el control no depende de que el SDK esté instalado.
         if not 1 <= minutos <= VENCIMIENTO_MAXIMO_MINUTOS:
             raise ErrorDeSeguridad(
                 f"El vencimiento debe estar entre 1 y {VENCIMIENTO_MAXIMO_MINUTOS} minutos")
         vence = datetime.now(timezone.utc) + timedelta(minutes=minutos)
-        detalles = CreatePreauthenticatedRequestDetails(
+        detalles = _crear_detalles_enlace(
             name=f"mediflow-{huella_sha256(nombre_objeto.encode())[:12]}",
             object_name=nombre_objeto,
             access_type="ObjectRead",

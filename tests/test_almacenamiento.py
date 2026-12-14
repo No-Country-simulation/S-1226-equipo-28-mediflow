@@ -44,6 +44,12 @@ class ClienteFalso:
         return SimpleNamespace(data=SimpleNamespace(access_uri="/p/token-secreto/n/ns/b/bk/o/x"))
 
 
+@pytest.fixture(autouse=True)
+def sin_sdk_de_oci(monkeypatch):
+    """Las pruebas no dependen del SDK de OCI: reemplazamos el modelo por uno simple."""
+    monkeypatch.setattr(modulo, "_crear_detalles_enlace", lambda **campos: SimpleNamespace(**campos))
+
+
 @pytest.fixture
 def cliente():
     return ClienteFalso()
