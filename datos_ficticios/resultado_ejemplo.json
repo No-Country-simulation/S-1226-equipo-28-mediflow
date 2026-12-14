@@ -1,0 +1,13 @@
+{
+  "_aviso": "Datos 100% ficticios para pruebas. No corresponden a ninguna persona real.",
+  "documento_id": "DOC-PRUEBA-0001",
+  "tipo_documento": "orden_medica",
+  "paciente": {
+    "nombre": "Paciente Ficticio Uno",
+    "documento": "00000000"
+  },
+  "fecha_emision": "2026-12-01",
+  "prestacion": "Consulta de control",
+  "confianza": 0.91,
+  "requiere_revision_humana": false
+}

@@ -1,0 +1,46 @@
+# Controles automáticos de seguridad y calidad (PB-10).
+# Corre en cada pull request y en cada cambio que entra a main.
+name: Seguridad y pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Mínimo privilegio: el flujo solo puede leer el repositorio.
+permissions:
+  contents: read
+
+jobs:
+  claves-filtradas:
+    name: Detección de claves filtradas
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # revisa todo el historial, no solo el último cambio
+
+      - name: Descargar gitleaks y verificar su huella
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          curl -sSfLO "${base}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          sha256sum --check --ignore-missing "gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          tar -xzf "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" gitleaks
+
+      - name: Buscar claves en el historial
+        # --redact: si encuentra una clave, no la muestra en el registro público
+        run: ./gitleaks git --redact --verbose --exit-code 1 .
+
+  pruebas:
+    name: Pruebas automáticas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
