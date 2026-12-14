@@ -25,6 +25,8 @@ python -m pytest -q
 
 ## Probarlo contra OCI real
 
+Usá **Python 3.12**: con versiones más nuevas el SDK de OCI puede necesitar compilarse y fallar. El acceso a la cuenta se pide siguiendo [`docs/seguridad/acceso-oci.md`](../../docs/seguridad/acceso-oci.md).
+
 1. Configurá tu clave de API en `~/.oci/config` (fuera del repositorio).
 2. En `.env` (que no se sube), definí:
    ```
