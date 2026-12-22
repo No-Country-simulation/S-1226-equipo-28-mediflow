@@ -23,3 +23,5 @@ node_modules/
 # Datos locales de prueba
 data/local/
 .pytest_cache/
+
+**/.streamlit/secrets.toml

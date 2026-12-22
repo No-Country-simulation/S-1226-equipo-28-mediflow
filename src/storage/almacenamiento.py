@@ -115,7 +115,8 @@ class AlmacenamientoSeguro:
         _registrar("verificar_bucket", self._bucket, "ok")
 
     def subir(self, carpeta: str, nombre: str, datos: bytes,
-              tipo_contenido: str = "application/json") -> ResultadoSubida:
+              tipo_contenido: str = "application/json", *,
+              solo_crear: bool = False) -> ResultadoSubida:
         """Criterio 1: sube el objeto y guarda su huella como metadato."""
         nombre_objeto = construir_nombre_objeto(carpeta, nombre)
         if len(datos) > TAMANIO_MAXIMO_BYTES:
@@ -129,9 +130,28 @@ class AlmacenamientoSeguro:
             self._espacio, self._bucket, nombre_objeto, datos,
             content_type=tipo_contenido,
             opc_meta={"sha256": huella},
+            **({"if_none_match": "*"} if solo_crear else {}),
         )
         _registrar("subir", nombre_objeto, "ok", sha256=huella, tamanio_bytes=len(datos))
         return ResultadoSubida(nombre_objeto, huella, len(datos))
+
+    def leer_si_existe(self, carpeta: str, nombre: str) -> bytes | None:
+        """Recupera un objeto con su huella y distingue su ausencia de otros fallos."""
+        from oci.exceptions import ServiceError
+
+        nombre_objeto = construir_nombre_objeto(carpeta, nombre)
+        try:
+            respuesta = self._cliente.get_object(self._espacio, self._bucket, nombre_objeto)
+        except ServiceError as error:
+            if error.status == 404 and error.code == "ObjectNotFound":
+                return None
+            raise
+
+        datos = respuesta.data.content
+        if respuesta.headers.get("opc-meta-sha256") != huella_sha256(datos):
+            raise ErrorDeIntegridad(f"La huella de {nombre_objeto} no coincide")
+        _registrar("descargar", nombre_objeto, "ok")
+        return datos
 
     def descargar_y_verificar(self, nombre_objeto: str, sha256_esperado: str) -> bytes:
         """Criterio 2: descarga y compara la huella. Si no coincide, no devuelve nada."""
