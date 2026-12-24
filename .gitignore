@@ -25,3 +25,6 @@ data/local/
 .pytest_cache/
 
 **/.streamlit/secrets.toml
+
+# Resultados locales de las pruebas de ataque
+tests/seguridad/ataques/resultados/
