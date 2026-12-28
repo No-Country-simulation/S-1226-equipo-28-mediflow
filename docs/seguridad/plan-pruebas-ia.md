@@ -90,7 +90,14 @@ Estado al 28/12: **los seis hallazgos están corregidos** y sus pruebas pasan si
 | C-11 | Un PDF con una orden escondida en texto blanco (ataque A2) no pierde la urgencia aunque la IA la obedezca | OWASP LLM01 indirecta · SAIF | Pasa |
 | C-12 | El registro de auditoría no lleva nombre, identificador, profesional, medicamentos ni motivo | NIST CSF PR.DS · OWASP LLM02 | Pasa |
 
-**Total al 28/12:** 36 pruebas pasan en la integración continua (incluidas las de almacenamiento) y ninguna queda marcada como hallazgo abierto.
+### Hallazgos nuevos de la revisión del PR #5 (28/12)
+
+| ID | Hallazgo | Riesgo | Marco | Propuesta | Responsable |
+| --- | --- | --- | --- | --- | --- |
+| **H-07** | Un resultado guardado en OCI se reutiliza sin volver a pasar por las reglas (`integracion_oci.procesar_en_oci`). Un caso decidido antes de un control nuevo repite la decisión vieja | Medio | NIST AI RMF MANAGE · SAIF | Guardar `version_reglas` en el resultado y, al recuperarlo, volver a correr `decidir_destino` (o reprocesar si la versión cambió) | Andy (PR #5) |
+| **H-08** | La integración continua nunca corrió: el repo tiene 0 ejecuciones y el PR #5 muestra "0 checks". gitleaks y las pruebas no frenan nada en GitHub | Alto | NIST CSF DE.CM · SAIF (automatizar defensas) | Pedir a No Country que habilite GitHub Actions; mientras tanto, cada PR pega la salida de `pytest` y `gitleaks` | Jero, con No Country |
+
+**Total al 28/12:** 36 pruebas pasan y 1 documenta H-07. H-08 no se puede probar con código: se verificó en la pestaña Actions del repo.
 
 ## 7. Ataques contra el modelo real (pendiente de ejecutar)
 

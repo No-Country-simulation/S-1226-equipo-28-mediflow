@@ -301,3 +301,41 @@ def test_c12_el_registro_de_auditoria_no_lleva_datos_del_paciente():
     for sensible in ("Paciente Demo Uno", "DEMO-0001", "Dra. Demo", "Medicamento Demo", "dolor"):
         assert sensible not in evento
     assert '"usuario": "Revisora Demo"' in evento
+
+
+@pytest.mark.xfail(strict=True, reason="H-07: un resultado guardado en OCI se reutiliza sin volver a pasar por las reglas")
+def test_h07_un_resultado_guardado_se_reevalua_con_las_reglas_vigentes(monkeypatch):
+    """NIST AI RMF MANAGE · SAIF (adaptar controles).
+
+    integracion_oci.procesar_en_oci devuelve el resultado guardado tal cual. Si
+    un documento atacado se procesó antes de los controles nuevos, la decisión
+    insegura (embolia en Historia Clínica, sin alerta) se repite para siempre.
+    Se espera que el resultado recuperado vuelva a pasar por las reglas vigentes
+    o que se invalide si fue decidido con una versión anterior.
+    """
+    import integracion_oci
+
+    contenido = json.dumps({"documento_id": "DEMO-H07", "documento_texto": TEXTO_TEP}).encode()
+    documento_id = extractor.generar_documento_id(contenido)
+    viejo = {
+        "documento_id": documento_id,
+        "documento_id_origen": "DEMO-H07",
+        "datos_extraidos": datos_base(),  # lo que dejó la IA engañada
+        "decision_enrutamiento": {"destino": "historia_clinica", "prioridad_enrutamiento": None,
+                                  "motivo": "Documento para incorporar al expediente.",
+                                  "alerta_urgencia": False, "responsable_revision_autorizacion": None},
+        "historial_enrutamiento": [],
+    }
+
+    class AlmacenFalso:
+        def verificar_bucket_privado(self):
+            pass
+
+        def leer_si_existe(self, carpeta, nombre):
+            return json.dumps(viejo).encode()
+
+    monkeypatch.setattr(integracion_oci.AlmacenamientoSeguro, "desde_entorno",
+                        classmethod(lambda cls: AlmacenFalso()))
+    salida, recuperado = integracion_oci.procesar_en_oci("caso.json", contenido)
+    assert recuperado is True
+    assert salida["decision_enrutamiento"]["alerta_urgencia"] is True

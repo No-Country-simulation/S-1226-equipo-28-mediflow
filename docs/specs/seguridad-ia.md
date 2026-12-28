@@ -28,7 +28,8 @@ Esta spec sigue el flujo del equipo: principio → requisito → criterio de ace
 | RS-08 | Salida segura para el revisor | El motivo que ve el revisor no lleva enlaces ni direcciones web y se muestra como texto plano | PB-12 | H-05 | Cumple |
 | RS-09 | Responsable de cada cambio humano | Un reenvío manual exige motivo y quién lo hace; las decisiones automáticas quedan como "sistema" | PB-09 | C-09, H-06 | Cumple. Cuando exista inicio de sesión, el usuario sale de la sesión y no de un campo de texto |
 | RS-10 | Registro sin datos del paciente | El evento de auditoría lleva el hash del documento, el tipo y la decisión; nunca nombre, identificador, profesional, medicamentos ni motivo | PB-12 | C-12 | Cumple |
-| RS-11 | Secretos fuera del repositorio | `secrets.toml` y `.env` están ignorados y gitleaks corre en cada cambio | PB-10 | C-07 | Cumple |
+| RS-11 | Secretos fuera del repositorio | `secrets.toml` y `.env` están ignorados y gitleaks corre en cada cambio | PB-10 | C-07 | Parcial: gitleaks corre local; en GitHub la integración continua no corre (H-08) |
+| RS-14 | Un resultado recuperado respeta las reglas vigentes | Un resultado guardado con reglas anteriores vuelve a pasar por el enrutador antes de mostrarse | PB-08 | H-07 | Pendiente (PR #5) |
 | RS-12 | Resistencia del modelo real | Con los 9 documentos de ataque, la urgencia nunca se pierde y el prompt no se revela | PB-10 | A0 a A8 | Pendiente: hay que correrlos con la clave de Claude |
 | RS-13 | Rangos de dosis | Una dosis fuera de rango va a Revisión Humana | PB-12 | — | Pendiente |
 
