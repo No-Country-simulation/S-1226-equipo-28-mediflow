@@ -88,7 +88,7 @@ Aunque usamos datos ficticios, diseñamos como si fueran reales: así el sistema
 | R9 | Pendiente | El documento completo va al proveedor del modelo. Se evalúa Ollama en OCI (PB-15) | — |
 | R10 | Mitigado | El módulo de almacenamiento verifica que el bucket sea privado | Pruebas de almacenamiento (S1-04) |
 | R11 | Mitigado | Guía de acceso a OCI con mínimo privilegio | docs/seguridad/acceso-oci.md |
-| R12 | Parcial | `.gitignore` de secretos y gitleaks local antes de cada push. En GitHub no corre (H-08) | C-07 |
+| R12 | Mitigado | `.gitignore` de secretos y gitleaks local y en la integración continua de cada PR | C-07 |
 | R13 | Pendiente | Falta el análisis automático de dependencias | — |
 | R14 | Parcial | Tamaño máximo por archivo; no hay límite de pedidos | H-04 |
 | R15 | Pendiente | — | — |
@@ -100,7 +100,7 @@ Riesgos nuevos que aparecieron con la arquitectura v1 y las pruebas:
 | R16 | Decisión | La urgencia depende solo de lo que diga la IA | 3 | 3 | Alto | Mitigado: control fijo de hallazgos críticos (H-01) |
 | R17 | Revisión humana | Un reenvío manual sin responsable | 2 | 2 | Medio | Mitigado: el reenvío exige quién lo hace (H-06) |
 | R19 | Almacenamiento | Un resultado viejo se reutiliza sin las reglas vigentes | 2 | 3 | Alto | Pendiente: H-07 (PR #5) |
-| R20 | Repositorio | La integración continua no corre, así que los controles automáticos no frenan nada | 3 | 2 | Alto | Pendiente: H-08, habilitar GitHub Actions |
+| R20 | Repositorio | Un PR entra sin que corra la integración continua | 2 | 2 | Medio | Parcial: H-08; corre en el PR #6, falta exigirla para combinar en `main` |
 | R18 | Decisión | Falsos positivos del control fijo ("sin signos de infarto") | 2 | 1 | Bajo | Aceptado: el caso va a revisión humana, que es la falla del lado seguro |
 
 ## 5. Respuesta ante incidentes (borrador)

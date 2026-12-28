@@ -95,9 +95,9 @@ Estado al 28/12: **los seis hallazgos están corregidos** y sus pruebas pasan si
 | ID | Hallazgo | Riesgo | Marco | Propuesta | Responsable |
 | --- | --- | --- | --- | --- | --- |
 | **H-07** | Un resultado guardado en OCI se reutiliza sin volver a pasar por las reglas (`integracion_oci.procesar_en_oci`). Un caso decidido antes de un control nuevo repite la decisión vieja | Medio | NIST AI RMF MANAGE · SAIF | Guardar `version_reglas` en el resultado y, al recuperarlo, volver a correr `decidir_destino` (o reprocesar si la versión cambió) | Andy (PR #5) |
-| **H-08** | La integración continua nunca corrió: el repo tiene 0 ejecuciones y el PR #5 muestra "0 checks". gitleaks y las pruebas no frenan nada en GitHub | Alto | NIST CSF DE.CM · SAIF (automatizar defensas) | Pedir a No Country que habilite GitHub Actions; mientras tanto, cada PR pega la salida de `pytest` y `gitleaks` | Jero, con No Country |
+| **H-08** | El PR #5 no tiene ejecuciones de la integración continua ("0 checks"); el PR #6 sí las tiene y pasan. Un PR podía combinarse sin que corran gitleaks y las pruebas | Medio | NIST CSF DE.CM · SAIF (automatizar defensas) | Que la protección de `main` exija los controles en verde; en el #5, un nuevo push vuelve a disparar la integración continua | Andy (PR #5) y Jero (protección de `main`) |
 
-**Total al 28/12:** 36 pruebas pasan y 1 documenta H-07. H-08 no se puede probar con código: se verificó en la pestaña Actions del repo.
+**Total al 28/12:** 36 pruebas pasan y 1 documenta H-07. H-08 se verificó en la pestaña Checks de cada PR: el #6 corrió los dos controles y pasaron.
 
 ## 7. Ataques contra el modelo real (pendiente de ejecutar)
 
