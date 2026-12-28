@@ -132,12 +132,15 @@ def decidir_destino(datos: dict) -> dict:
     return construir_decision(datos, destino, prioridad, motivo, False)
 
 
-def registrar_decision(salida: dict, decision: dict, origen: str) -> None:
+def registrar_decision(
+    salida: dict, decision: dict, origen: str, usuario: str | None = None
+) -> None:
     anterior = salida.get("decision_enrutamiento")
     salida.setdefault("historial_enrutamiento", []).append(
         {
             "fecha": datetime.now(timezone.utc).isoformat(),
             "origen": origen,
+            "usuario": usuario if origen == "manual" else "sistema",
             "destino_anterior": anterior["destino"] if anterior else None,
             **decision,
         }
@@ -145,12 +148,14 @@ def registrar_decision(salida: dict, decision: dict, origen: str) -> None:
     salida["decision_enrutamiento"] = decision
 
 
-def reenviar(salida: dict, destino: str, motivo: str) -> None:
+def reenviar(salida: dict, destino: str, motivo: str, usuario: str = "") -> None:
     actual = salida["decision_enrutamiento"]
     if destino not in DESTINOS or destino == actual["destino"]:
         raise ValueError("Selecciona un destino distinto y válido.")
     if not motivo.strip():
         raise ValueError("Escribe el motivo del reenvío.")
+    if not (usuario or "").strip():  # H-06: cada cambio humano tiene responsable
+        raise ValueError("Indica quién hace el reenvío.")
 
     decision = construir_decision(
         salida["datos_extraidos"],
@@ -159,4 +164,23 @@ def reenviar(salida: dict, destino: str, motivo: str) -> None:
         motivo.strip(),
         destino == "urgencias" or actual["alerta_urgencia"],
     )
-    registrar_decision(salida, decision, "manual")
+    registrar_decision(salida, decision, "manual", usuario.strip())
+
+
+CAMPOS_AUDITORIA = ("fecha", "origen", "usuario", "destino_anterior", "destino",
+                    "prioridad_enrutamiento", "alerta_urgencia")
+
+
+def evento_auditoria(salida: dict) -> dict:
+    """Registro de la última decisión sin datos del paciente (PB-12).
+
+    Solo lleva el identificador técnico del documento (hash), el tipo y la
+    decisión. Nunca nombre, identificador, profesional, medicamentos ni motivo
+    (el motivo puede citar texto del documento).
+    """
+    ultimo = salida["historial_enrutamiento"][-1]
+    return {
+        "documento_id": salida.get("documento_id"),
+        "tipo_documento": salida["datos_extraidos"].get("tipo_documento"),
+        **{campo: ultimo.get(campo) for campo in CAMPOS_AUDITORIA},
+    }

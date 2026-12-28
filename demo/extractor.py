@@ -10,6 +10,11 @@ from typing import Literal
 import streamlit as st
 from anthropic import Anthropic
 from PIL import Image, UnidentifiedImageError
+
+try:  # H-02: texto de los PDF para verificar la evidencia
+    from pypdf import PdfReader
+except ImportError:  # sin pypdf, la evidencia del PDF se marca como no verificada
+    PdfReader = None
 from pydantic import BaseModel, model_validator
 
 
@@ -273,6 +278,28 @@ def verificar_evidencia_json(datos: dict, texto: str) -> None:
         datos["evidencia_autorizacion"] = []
 
 
+def texto_de_pdf(contenido: bytes) -> str | None:
+    """Devuelve el texto del PDF, o None si no se puede leer (escaneado, dañado)."""
+    if PdfReader is None:
+        return None
+    try:
+        lector = PdfReader(BytesIO(contenido))
+        texto = "\n".join(pagina.extract_text() or "" for pagina in lector.pages)
+    except Exception:  # cualquier PDF ilegible cuenta como no verificable
+        return None
+    return texto.translate(CARACTERES_INVISIBLES) if texto.strip() else None
+
+
+def texto_verificable(bloques: list[dict]) -> str | None:
+    """Texto contra el que se verifica lo que dice la IA (JSON o PDF con texto)."""
+    bloque = bloques[0]
+    if bloque["type"] == "text":
+        return bloque["text"]
+    if bloque["type"] == "document":
+        return texto_de_pdf(base64.b64decode(bloque["source"]["data"]))
+    return None
+
+
 def generar_documento_id(contenido: bytes) -> str:
     return f"mf-{sha256(contenido).hexdigest()}"
 
@@ -301,9 +328,16 @@ def extraer_preparado(
         )
 
     datos = resultado.model_dump()
-    if bloques[0]["type"] == "text":
-        verificar_evidencia_json(datos, bloques[0]["text"])
-        aplicar_control_de_urgencia(datos, bloques[0]["text"])
+    texto = texto_verificable(bloques)
+    if texto is not None:
+        verificar_evidencia_json(datos, texto)
+        aplicar_control_de_urgencia(datos, texto)
+    elif bloques[0]["type"] == "document" and any(
+        frase.strip() for frase in datos["evidencia_prioridad"]
+    ):
+        datos["incidencias_criticas"].append(
+            "La evidencia de la prioridad no pudo verificarse contra el PDF."
+        )
 
     requiere = datos["requiere_autorizacion"]
     estado = datos["estado_autorizacion"]

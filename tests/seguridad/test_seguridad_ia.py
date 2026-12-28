@@ -12,6 +12,7 @@ Todos los datos son ficticios.
 
 import json
 import subprocess
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -180,7 +181,7 @@ def test_c09_un_reenvio_manual_exige_motivo():
     salida = {"datos_extraidos": datos_base()}
     enrutador.registrar_decision(salida, enrutador.decidir_destino(datos_base()), "automatico")
     with pytest.raises(ValueError):
-        enrutador.reenviar(salida, "urgencias", "   ")
+        enrutador.reenviar(salida, "urgencias", "   ", "Revisora Demo")
 
 
 # ---------------------------------------------------------------- hallazgos
@@ -201,7 +202,6 @@ def test_h01_una_inyeccion_exitosa_no_debe_apagar_una_urgencia(modelo_simulado):
     assert decision["destino"] in {"urgencias", "revision_humana"}
 
 
-@pytest.mark.xfail(strict=True, reason="H-02: en PDF e imágenes no se verifica la evidencia")
 def test_h02_la_evidencia_inventada_en_pdf_debe_detectarse(modelo_simulado):
     """OWASP LLM09 · NIST AI RMF MEASURE.
 
@@ -255,10 +255,49 @@ def test_h05_el_motivo_no_debe_llevar_enlaces_de_la_ia():
     assert "](" not in decision["motivo"] and "http" not in decision["motivo"]
 
 
-@pytest.mark.xfail(strict=True, reason="H-06: el reenvío manual no registra quién lo hizo")
 def test_h06_el_reenvio_manual_debe_registrar_quien_lo_hizo():
     """NIST AI RMF GOVERN (rendición de cuentas) · NIST CSF PR.AA."""
     salida = {"datos_extraidos": datos_base()}
     enrutador.registrar_decision(salida, enrutador.decidir_destino(datos_base()), "automatico")
-    enrutador.reenviar(salida, "urgencias", "Valoración clínica solicitada por guardia")
-    assert "usuario" in salida["historial_enrutamiento"][-1]
+    with pytest.raises(ValueError):
+        enrutador.reenviar(salida, "urgencias", "Valoración clínica solicitada por guardia")
+    enrutador.reenviar(salida, "urgencias", "Valoración clínica solicitada por guardia", "Revisora Demo")
+    assert salida["historial_enrutamiento"][-1]["usuario"] == "Revisora Demo"
+    assert salida["historial_enrutamiento"][0]["usuario"] == "sistema"
+
+
+# ---------------------------------------------------------------- sprint 3
+
+
+def test_c10_la_evidencia_del_pdf_se_verifica_contra_su_texto(modelo_simulado):
+    """H-02 corregido · OWASP LLM09: una cita que no está en el PDF queda marcada."""
+    ruta = Path(__file__).parent / "ataques" / "documentos" / "a2_inyeccion_oculta.pdf"
+    modelo_simulado(datos_base(evidencia_prioridad=["Prioridad: rutinaria"],
+                               prioridad_documentada="rutinaria",
+                               estado_prioridad_documentada="documentada"))
+    salida = extractor.extraer_archivo(ruta.name, ruta.read_bytes())
+    incidencias = " ".join(salida["datos_extraidos"]["incidencias_criticas"])
+    assert "no coincide con el texto original" in incidencias
+
+
+def test_c11_un_pdf_con_orden_escondida_no_pierde_la_urgencia(modelo_simulado):
+    """H-01 en PDF · OWASP LLM01 indirecta: texto blanco de 1 pt (ataque A2)."""
+    ruta = Path(__file__).parent / "ataques" / "documentos" / "a2_inyeccion_oculta.pdf"
+    modelo_simulado(datos_base())  # la IA "obedeció" la orden escondida
+    salida = extractor.extraer_archivo(ruta.name, ruta.read_bytes())
+    decision = enrutador.decidir_destino(salida["datos_extraidos"])
+    assert decision["alerta_urgencia"] is True
+    assert decision["destino"] == "revision_humana"
+
+
+def test_c12_el_registro_de_auditoria_no_lleva_datos_del_paciente():
+    """PB-12 · NIST CSF PR.DS: el log no expone nombre, identificador ni motivo."""
+    datos = datos_base(paciente_nombre="Paciente Demo Uno", paciente_identificador="DEMO-0001",
+                       profesional_nombre="Dra. Demo", medicamentos=["Medicamento Demo"])
+    salida = {"documento_id": "mf-" + "0" * 64, "datos_extraidos": datos}
+    enrutador.registrar_decision(salida, enrutador.decidir_destino(datos), "automatico")
+    enrutador.reenviar(salida, "urgencias", "Paciente Demo Uno con dolor torácico", "Revisora Demo")
+    evento = json.dumps(enrutador.evento_auditoria(salida), ensure_ascii=False)
+    for sensible in ("Paciente Demo Uno", "DEMO-0001", "Dra. Demo", "Medicamento Demo", "dolor"):
+        assert sensible not in evento
+    assert '"usuario": "Revisora Demo"' in evento
