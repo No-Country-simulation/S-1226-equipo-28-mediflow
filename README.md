@@ -122,7 +122,7 @@ Los tres formamos el equipo de desarrollo.
 | Daily | Todos los días, 15 minutos, a las **10:00 de Colombia / 12:00 de Argentina**: qué hice, qué voy a hacer y si algo me traba |
 | Planning | Lunes, al inicio de cada sprint |
 | Review y retro | Lunes, antes de la planning del sprint siguiente |
-| Tareas | Monday: Product Backlog, Sprint Backlog y línea de tiempo |
+| Tareas | GitHub Projects: [MediFlow \| Scrum](https://github.com/orgs/No-Country-simulation/projects/624) (desde el 28/12; antes Monday, que pasó a ser pago) |
 | Documentación de trabajo | Notion: requerimientos, historias de usuario y actas |
 | Código y documentación técnica | Este repositorio |
 | Seguimiento de No Country | Checkpoint (feedback semanal) y canal general del equipo |
