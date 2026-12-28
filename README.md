@@ -96,7 +96,7 @@ Partimos de una regla: **todo documento que entra es no confiable.** Un PDF pued
 
 **Marcos de referencia:** OWASP Top 10 para aplicaciones con LLM y NIST AI RMF. En protección de datos personales: Ley 25.326 (Argentina) y Ley 1581 de 2012 (Colombia).
 
-**Documentación de seguridad** (actualizada al 28/12):
+**Documentación de seguridad** (actualizada al 28/12) · empezá por el [🛡️ tablero de seguridad](docs/seguridad/tablero-seguridad.md), con matrices y diagramas:
 
 - [Spec de seguridad de la IA](docs/specs/seguridad-ia.md): principios, requisitos, criterios de aceptación y estado.
 - [Mapa de riesgos](docs/seguridad/marco-y-riesgos.md) y [modelo de amenazas](docs/seguridad/modelo-amenazas.md).
