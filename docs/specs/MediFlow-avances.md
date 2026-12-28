@@ -148,3 +148,7 @@ Una receta de entrega rápida puede llegar a Farmacia con prioridad urgente. Los
 Las colas se representan en Streamlit. La decisión automática y su historial inicial se guardan en OCI. El reenvío manual exige un motivo y se registra en la sesión de Streamlit. La reutilización se verificó con dos cargas consecutivas. Las cargas simultáneas podrían iniciar más de una extracción antes de que se guarde el resultado.
 
 Las pruebas se hicieron con documentos ficticios. Las credenciales de OCI y el archivo `.streamlit/secrets.toml` se mantienen en la máquina de cada integrante.
+
+## Actualización de seguridad (28/12)
+
+Sobre este MVP se sumaron controles de seguridad: lista fija de hallazgos críticos, verificación de citas en PDF, límite de 10 MB, limpieza de caracteres ocultos, motivo en texto plano, responsable obligatorio en el reenvío manual y registro de auditoría sin datos del paciente. El historial suma el campo `usuario`. Detalle y criterios en [`seguridad-ia.md`](seguridad-ia.md).

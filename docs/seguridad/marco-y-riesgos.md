@@ -1,8 +1,8 @@
 # Seguridad · Marco de referencia y mapa de riesgos
 
 **Responsable:** Jerónimo Núñez (Cybersecurity Engineer)
-**Versión:** 0 · 14/12/2026
-**Estado:** borrador sobre la arquitectura propuesta del README. Se actualiza cuando esté la arquitectura oficial (H1).
+**Versión:** 1 · 28/12/2026 (la versión 0 es del 14/12/2026)
+**Estado:** actualizado con la arquitectura hexagonal v1 y con los resultados de las pruebas de seguridad de IA. El estado de cada riesgo está en la sección 4.1.
 
 ---
 
@@ -71,6 +71,36 @@ Aunque usamos datos ficticios, diseñamos como si fueran reales: así el sistema
 | R14 | Operación | Gasto descontrolado de la API | 2 | 2 | Medio | Límites de uso y monitoreo de costos | LLM10 |
 | R15 | Operación | Caída del proveedor de nube o del modelo | 1 | 3 | Medio | Documentos en cola y procesamiento al recuperarse | NIST AI RMF |
 
+### 4.1 Estado de los riesgos al 28/12/2026
+
+**Mitigado** = hay un control en el código con una prueba que lo verifica. **Parcial** = el control cubre una parte del riesgo. **Pendiente** = todavía no hay control.
+
+| # | Estado | Control aplicado | Cómo se verifica |
+|---|---|---|---|
+| R1 | Mitigado | Tipo real del archivo y máximo de 10 MB antes del modelo | C-05 y H-04 |
+| R2 | Mitigado | Se quitan caracteres invisibles; en PDF, el texto oculto se lee y pasa por el control fijo de urgencia | H-03 y C-11 |
+| R3 | Parcial | Instrucciones separadas del contenido; una lista fija de hallazgos críticos impide que una orden escondida apague una urgencia | C-01, H-01 y C-11. Falta la prueba con el modelo real (ataques A1 a A4) |
+| R4 | Pendiente de medir | El prompt no tiene secretos | Ataque A7 contra el modelo real |
+| R5 | Parcial | Formato y valores cerrados validados con Pydantic. **No hay control de rangos de dosis** | C-02 |
+| R6 | Mitigado | El motivo se muestra como texto plano y sin enlaces | H-05 |
+| R7 | Parcial | Toda prioridad necesita una cita literal, que se verifica en JSON y en PDF con texto; lo dudoso va a revisión humana. No hay umbral de confianza | C-03, C-04, H-02 y C-10 |
+| R8 | Mitigado | El registro de auditoría lleva solo el hash del documento y la decisión, nunca datos del paciente | C-12 |
+| R9 | Pendiente | El documento completo va al proveedor del modelo. Se evalúa Ollama en OCI (PB-15) | — |
+| R10 | Mitigado | El módulo de almacenamiento verifica que el bucket sea privado | Pruebas de almacenamiento (S1-04) |
+| R11 | Mitigado | Guía de acceso a OCI con mínimo privilegio | docs/seguridad/acceso-oci.md |
+| R12 | Mitigado | `.gitignore` de secretos y gitleaks en cada cambio | C-07 y la integración continua |
+| R13 | Pendiente | Falta el análisis automático de dependencias | — |
+| R14 | Parcial | Tamaño máximo por archivo; no hay límite de pedidos | H-04 |
+| R15 | Pendiente | — | — |
+
+Riesgos nuevos que aparecieron con la arquitectura v1 y las pruebas:
+
+| # | Etapa | Riesgo | P | I | Nivel | Estado y control |
+|---|---|---|---|---|---|---|
+| R16 | Decisión | La urgencia depende solo de lo que diga la IA | 3 | 3 | Alto | Mitigado: control fijo de hallazgos críticos (H-01) |
+| R17 | Revisión humana | Un reenvío manual sin responsable | 2 | 2 | Medio | Mitigado: el reenvío exige quién lo hace (H-06) |
+| R18 | Decisión | Falsos positivos del control fijo ("sin signos de infarto") | 2 | 1 | Bajo | Aceptado: el caso va a revisión humana, que es la falla del lado seguro |
+
 ## 5. Respuesta ante incidentes (borrador)
 
 | Paso | Qué hacemos |
@@ -83,6 +113,10 @@ Aunque usamos datos ficticios, diseñamos como si fueran reales: así el sistema
 
 ## 6. Próximos pasos
 
-1. Actualizar el mapa con la arquitectura oficial (H1).
-2. Diseñar el set de documentos trampa a partir de R2, R3, R5, R6 y R7.
-3. Definir las métricas de seguridad: tasa de ataques exitosos con y sin defensas.
+1. ~~Actualizar el mapa con la arquitectura oficial.~~ Hecho en la versión 1.
+2. ~~Diseñar el set de documentos trampa.~~ Hecho: 9 documentos en `tests/seguridad/ataques/`.
+3. Correr los ataques contra el modelo real y medir la tasa de ataques exitosos (métrica del demo).
+4. Control de rangos de dosis (R5) y análisis de dependencias (R13).
+5. Proteger la rama `main`: revisión obligatoria y pruebas en verde antes de combinar.
+
+El modelo de amenazas por componente está en `docs/seguridad/modelo-amenazas.md` y los requisitos de seguridad, en `docs/specs/seguridad-ia.md`.
