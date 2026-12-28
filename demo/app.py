@@ -68,7 +68,7 @@ if salida is not None:
         st.success("Original y resultado guardados en OCI.")
 
     st.subheader(DESTINOS[destino])
-    st.write(decision["motivo"])
+    st.text(decision["motivo"])  # texto plano: no interpreta enlaces (H-05)
 
     prioridad = decision["prioridad_enrutamiento"]
     st.write(f"**Prioridad de la cola** · {prioridad or 'sin determinar'}")

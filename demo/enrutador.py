@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timezone
 
 
@@ -28,6 +29,12 @@ RUTAS = {
     "verificar_autorizacion": ("autorizaciones", "Documento para verificar la autorización."),
     "documentar_atencion": ("historia_clinica", "Documento para incorporar al expediente."),
 }
+
+
+def texto_seguro(texto: str) -> str:
+    """Quita enlaces y direcciones web del texto que escribe la IA (H-05, PB-12)."""
+    texto = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", texto)
+    return re.sub(r"(?i)\b(?:https?://|www\.)\S+", "[enlace quitado]", texto)
 
 
 def construir_decision(
@@ -68,7 +75,7 @@ def decidir_destino(datos: dict) -> dict:
     if alerta:
         prioridad = "urgente"
 
-    motivos = list(datos.get("incidencias_criticas", []))
+    motivos = [texto_seguro(m) for m in datos.get("incidencias_criticas", [])]
 
     if datos.get("acciones_multiples"):
         motivos.append("Hay gestiones independientes en un mismo archivo.")

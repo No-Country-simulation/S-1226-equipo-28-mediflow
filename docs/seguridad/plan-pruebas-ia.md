@@ -1,6 +1,6 @@
 # MediFlow · Plan y resultados de pruebas de seguridad de IA
 
-> Estado: primera tanda · 24/12/2026 · responsable: Jerónimo Núñez (seguridad).
+> Estado: primera tanda · 24/12/2026 · actualizado 28/12/2026 (H-01, H-03, H-04 y H-05 corregidos) · responsable: Jerónimo Núñez (seguridad).
 > Base: arquitectura hexagonal v1 (`docs/arquitectura/ARQUITECTURA.md`) y el MVP del PR #5 (extractor, enrutador e integración con OCI).
 
 ## 1. Qué es y qué no es
@@ -60,6 +60,16 @@ Los hallazgos están escritos como pruebas que describen el comportamiento segur
 | C-09 | Un reenvío manual exige motivo | NIST AI RMF GOVERN | Pasa |
 
 ## 6. Resultados · hallazgos
+
+Estado al 28/12: **corregidos H-01, H-03, H-04 y H-05** (las pruebas pasan sin marca); siguen abiertos H-02 y H-06.
+
+| ID | Corrección aplicada (28/12) |
+| --- | --- |
+| H-01 | `HALLAZGOS_CRITICOS` en `demo/extractor.py`: si el texto menciona uno y la IA no marcó urgencia clínica, el alcance pasa a "indeterminada", se enciende la alerta y va a Revisión humana. Hoy aplica a JSON (texto disponible); PDF e imagen dependen de H-02. La lista es inicial y la valida el equipo; puede dar falsos positivos ("sin signos de infarto"), lo que manda el caso a revisión humana: falla del lado seguro |
+| H-03 | Se quitan los caracteres invisibles del texto antes de enviarlo |
+| H-04 | `preparar_documento` rechaza archivos de más de 10 MB |
+| H-05 | `texto_seguro` quita enlaces y direcciones web del motivo, y la app lo muestra como texto plano |
+
 
 | ID | Hallazgo | Riesgo | Marco | Propuesta | Historia |
 | --- | --- | --- | --- | --- | --- |
