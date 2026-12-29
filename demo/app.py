@@ -1,9 +1,14 @@
+import json
+import logging
+
 import streamlit as st
 from anthropic import APIError
 from oci.exceptions import RequestException, ServiceError
 from pydantic import ValidationError
 
-from enrutador import DESTINOS, reenviar
+from enrutador import DESTINOS, evento_auditoria, reenviar
+
+registro = logging.getLogger("mediflow.auditoria")
 from integracion_oci import procesar_en_oci
 from src.storage.almacenamiento import ErrorDeSeguridad
 
@@ -68,7 +73,7 @@ if salida is not None:
         st.success("Original y resultado guardados en OCI.")
 
     st.subheader(DESTINOS[destino])
-    st.write(decision["motivo"])
+    st.text(decision["motivo"])  # texto plano: no interpreta enlaces (H-05)
 
     prioridad = decision["prioridad_enrutamiento"]
     st.write(f"**Prioridad de la cola** · {prioridad or 'sin determinar'}")
@@ -91,6 +96,7 @@ if salida is not None:
             "Reenviar a", opciones, format_func=DESTINOS.__getitem__, index=None
         )
         motivo = st.text_area("Motivo del reenvío")
+        usuario = st.text_input("Quién hace el reenvío")
         enviado = st.form_submit_button("Registrar reenvío")
 
     if enviado:
@@ -98,7 +104,8 @@ if salida is not None:
             st.error("Selecciona el nuevo destino.")
         else:
             try:
-                reenviar(salida, nuevo_destino, motivo)
+                reenviar(salida, nuevo_destino, motivo, usuario)
+                registro.info(json.dumps(evento_auditoria(salida), ensure_ascii=False))
             except ValueError as error:
                 st.error(str(error))
             else:

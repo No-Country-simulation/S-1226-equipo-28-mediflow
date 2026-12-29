@@ -1,4 +1,6 @@
 import base64
+import re
+import unicodedata
 import json
 from hashlib import sha256
 from io import BytesIO
@@ -8,6 +10,11 @@ from typing import Literal
 import streamlit as st
 from anthropic import Anthropic
 from PIL import Image, UnidentifiedImageError
+
+try:  # H-02: texto de los PDF para verificar la evidencia
+    from pypdf import PdfReader
+except ImportError:  # sin pypdf, la evidencia del PDF se marca como no verificada
+    PdfReader = None
 from pydantic import BaseModel, model_validator
 
 
@@ -150,6 +157,43 @@ class DatosExtraidos(BaseModel):
         return self
 
 
+TAMANO_MAXIMO = 10 * 1024 * 1024  # mismo límite que el almacenamiento (PB-11)
+
+# Caracteres invisibles que pueden esconder instrucciones (PB-11, OWASP LLM01).
+CARACTERES_INVISIBLES = dict.fromkeys(
+    map(ord, "\u200b\u200c\u200d\u200e\u200f\u2060\u2061\u2062\u2063\u2064\ufeff\u00ad")
+)
+
+# Control fijo (H-01): si el texto menciona uno de estos hallazgos, la urgencia
+# no depende solo de la IA. Lista inicial, a validar con el equipo.
+HALLAZGOS_CRITICOS = (
+    "tromboembolismo", "embolia pulmonar", "infarto", "sepsis", "shock",
+    "paro cardiaco", "paro cardiorrespiratorio", "accidente cerebrovascular",
+    "acv", "neumotorax", "hemorragia", "diseccion aortica", "meningitis",
+)
+
+
+def normalizar(texto: str) -> str:
+    sin_tildes = unicodedata.normalize("NFKD", texto.casefold())
+    return " ".join("".join(c for c in sin_tildes if not unicodedata.combining(c)).split())
+
+
+def buscar_hallazgos_criticos(texto: str) -> list[str]:
+    palabras = f" {re.sub(r'[^a-z0-9 ]', ' ', normalizar(texto))} "
+    return [h for h in HALLAZGOS_CRITICOS if f" {h} " in palabras]
+
+
+def aplicar_control_de_urgencia(datos: dict, texto: str) -> None:
+    hallazgos = buscar_hallazgos_criticos(texto)
+    if hallazgos and datos.get("alcance_urgencia") != "clinica":
+        datos["alcance_urgencia"] = "indeterminada"
+        datos["incidencias_criticas"].append(
+            "El texto menciona un hallazgo crítico ("
+            + ", ".join(hallazgos)
+            + ") y la extracción no lo marcó como urgente."
+        )
+
+
 def preparar_documento(
     nombre_archivo: str, contenido: bytes
 ) -> tuple[str | None, list[dict]]:
@@ -157,6 +201,8 @@ def preparar_documento(
 
     if not contenido:
         raise ValueError("El archivo está vacío.")
+    if len(contenido) > TAMANO_MAXIMO:
+        raise ValueError("El archivo supera el máximo de 10 MB.")
 
     if extension == ".json":
         try:
@@ -172,9 +218,8 @@ def preparar_documento(
             if not isinstance(valor, str) or not valor.strip():
                 raise ValueError(f"{campo} debe ser un texto no vacío.")
 
-        return documento["documento_id"], [
-            {"type": "text", "text": documento["documento_texto"]}
-        ]
+        texto = documento["documento_texto"].translate(CARACTERES_INVISIBLES)
+        return documento["documento_id"], [{"type": "text", "text": texto}]
 
     if extension == ".pdf":
         if not contenido.startswith(b"%PDF-"):
@@ -233,6 +278,28 @@ def verificar_evidencia_json(datos: dict, texto: str) -> None:
         datos["evidencia_autorizacion"] = []
 
 
+def texto_de_pdf(contenido: bytes) -> str | None:
+    """Devuelve el texto del PDF, o None si no se puede leer (escaneado, dañado)."""
+    if PdfReader is None:
+        return None
+    try:
+        lector = PdfReader(BytesIO(contenido))
+        texto = "\n".join(pagina.extract_text() or "" for pagina in lector.pages)
+    except Exception:  # cualquier PDF ilegible cuenta como no verificable
+        return None
+    return texto.translate(CARACTERES_INVISIBLES) if texto.strip() else None
+
+
+def texto_verificable(bloques: list[dict]) -> str | None:
+    """Texto contra el que se verifica lo que dice la IA (JSON o PDF con texto)."""
+    bloque = bloques[0]
+    if bloque["type"] == "text":
+        return bloque["text"]
+    if bloque["type"] == "document":
+        return texto_de_pdf(base64.b64decode(bloque["source"]["data"]))
+    return None
+
+
 def generar_documento_id(contenido: bytes) -> str:
     return f"mf-{sha256(contenido).hexdigest()}"
 
@@ -261,8 +328,16 @@ def extraer_preparado(
         )
 
     datos = resultado.model_dump()
-    if bloques[0]["type"] == "text":
-        verificar_evidencia_json(datos, bloques[0]["text"])
+    texto = texto_verificable(bloques)
+    if texto is not None:
+        verificar_evidencia_json(datos, texto)
+        aplicar_control_de_urgencia(datos, texto)
+    elif bloques[0]["type"] == "document" and any(
+        frase.strip() for frase in datos["evidencia_prioridad"]
+    ):
+        datos["incidencias_criticas"].append(
+            "La evidencia de la prioridad no pudo verificarse contra el PDF."
+        )
 
     requiere = datos["requiere_autorizacion"]
     estado = datos["estado_autorizacion"]
