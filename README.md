@@ -96,7 +96,11 @@ Partimos de una regla: **todo documento que entra es no confiable.** Un PDF pued
 
 **Marcos de referencia:** OWASP Top 10 para aplicaciones con LLM y NIST AI RMF. En protección de datos personales: Ley 25.326 (Argentina) y Ley 1581 de 2012 (Colombia).
 
-El mapa de riesgos por etapa se arma cuando la arquitectura esté documentada. Va a vivir en `docs/seguridad/`.
+**Documentación de seguridad** (actualizada al 28/12) · empezá por el [🛡️ tablero de seguridad](docs/seguridad/tablero-seguridad.md), con matrices y diagramas:
+
+- [Spec de seguridad de la IA](docs/specs/seguridad-ia.md): principios, requisitos, criterios de aceptación y estado.
+- [Mapa de riesgos](docs/seguridad/marco-y-riesgos.md) y [modelo de amenazas](docs/seguridad/modelo-amenazas.md).
+- [Plan y resultados de las pruebas](docs/seguridad/plan-pruebas-ia.md): 12 controles, 6 hallazgos corregidos y 9 ataques listos para el modelo real.
 
 ## Equipo y roles
 
@@ -122,7 +126,7 @@ Los tres formamos el equipo de desarrollo.
 | Daily | Todos los días, 15 minutos, a las **10:00 de Colombia / 12:00 de Argentina**: qué hice, qué voy a hacer y si algo me traba |
 | Planning | Lunes, al inicio de cada sprint |
 | Review y retro | Lunes, antes de la planning del sprint siguiente |
-| Tareas | Monday: Product Backlog, Sprint Backlog y línea de tiempo |
+| Tareas | GitHub Projects: [MediFlow \| Scrum](https://github.com/orgs/No-Country-simulation/projects/624) (desde el 28/12; antes Monday, que pasó a ser pago) |
 | Documentación de trabajo | Notion: requerimientos, historias de usuario y actas |
 | Código y documentación técnica | Este repositorio |
 | Seguimiento de No Country | Checkpoint (feedback semanal) y canal general del equipo |
