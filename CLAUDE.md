@@ -40,10 +40,12 @@ cd web && npm install
 npm run dev      # http://localhost:4321
 npm run check    # tipos
 npm run build
+npm test                                # Playwright sobre dist/: correr antes el build
+npx playwright test -g "exige destino"  # una sola prueba; la primera vez: npx playwright install chromium
 python web/scripts/generar_casos.py    # desde la raíz: regenera los casos ficticios con las reglas de demo/enrutador.py
 ```
 
-No hay linter configurado. CI (`.github/workflows/seguridad.yml`) corre gitleaks sobre todo el historial y pytest.
+No hay linter configurado. CI (`.github/workflows/seguridad.yml`) corre gitleaks sobre todo el historial, pytest y, en `web/`, tipos, build y Playwright.
 
 ### Configuración que confunde
 
