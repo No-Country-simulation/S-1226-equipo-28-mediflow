@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T22:49:10+00:00",
+  "title": "Design System: MediFlow",
+  "extensions": {
+    "colorMeta": {
+      "lima": {
+        "role": "primary",
+        "displayName": "Lima",
+        "canonical": "#cdd65b",
+        "tonalRamp": [
+          "oklch(15% 0.066 113)",
+          "oklch(26% 0.110 113)",
+          "oklch(38% 0.146 113)",
+          "oklch(49% 0.146 113)",
+          "oklch(61% 0.139 113)",
+          "oklch(72% 0.110 113)",
+          "oklch(84% 0.066 113)",
+          "oklch(95% 0.029 113)"
+        ]
+      },
+      "lima-hondo": {
+        "role": "primary",
+        "displayName": "Lima hondo",
+        "canonical": "#b6c03f",
+        "tonalRamp": [
+          "oklch(15% 0.067 114)",
+          "oklch(26% 0.112 114)",
+          "oklch(38% 0.150 114)",
+          "oklch(49% 0.150 114)",
+          "oklch(61% 0.142 114)",
+          "oklch(72% 0.112 114)",
+          "oklch(84% 0.067 114)",
+          "oklch(95% 0.030 114)"
+        ]
+      },
+      "urgencias": {
+        "role": "secondary",
+        "displayName": "Rojo Urgencias",
+        "canonical": "#d9341c",
+        "tonalRamp": [
+          "oklch(15% 0.092 31)",
+          "oklch(26% 0.153 31)",
+          "oklch(38% 0.205 31)",
+          "oklch(49% 0.205 31)",
+          "oklch(61% 0.194 31)",
+          "oklch(72% 0.153 31)",
+          "oklch(84% 0.092 31)",
+          "oklch(95% 0.041 31)"
+        ]
+      },
+      "revision": {
+        "role": "secondary",
+        "displayName": "Violeta Revisión",
+        "canonical": "#4a3fa6",
+        "tonalRamp": [
+          "oklch(15% 0.072 283)",
+          "oklch(26% 0.119 283)",
+          "oklch(38% 0.159 283)",
+          "oklch(49% 0.159 283)",
+          "oklch(61% 0.151 283)",
+          "oklch(72% 0.119 283)",
+          "oklch(84% 0.072 283)",
+          "oklch(95% 0.032 283)"
+        ]
+      },
+      "farmacia": {
+        "role": "secondary",
+        "displayName": "Verde Farmacia",
+        "canonical": "#00786c",
+        "tonalRamp": [
+          "oklch(15% 0.041 183)",
+          "oklch(26% 0.069 183)",
+          "oklch(38% 0.092 183)",
+          "oklch(49% 0.092 183)",
+          "oklch(61% 0.087 183)",
+          "oklch(72% 0.069 183)",
+          "oklch(84% 0.041 183)",
+          "oklch(95% 0.018 183)"
+        ]
+      },
+      "autorizaciones": {
+        "role": "secondary",
+        "displayName": "Ocre Autorizaciones",
+        "canonical": "#a35f00",
+        "tonalRamp": [
+          "oklch(15% 0.056 64)",
+          "oklch(26% 0.094 64)",
+          "oklch(38% 0.125 64)",
+          "oklch(49% 0.125 64)",
+          "oklch(61% 0.118 64)",
+          "oklch(72% 0.094 64)",
+          "oklch(84% 0.056 64)",
+          "oklch(95% 0.025 64)"
+        ]
+      },
+      "historia": {
+        "role": "secondary",
+        "displayName": "Azul Historia",
+        "canonical": "#1f659c",
+        "tonalRamp": [
+          "oklch(15% 0.050 247)",
+          "oklch(26% 0.083 247)",
+          "oklch(38% 0.111 247)",
+          "oklch(49% 0.111 247)",
+          "oklch(61% 0.106 247)",
+          "oklch(72% 0.083 247)",
+          "oklch(84% 0.050 247)",
+          "oklch(95% 0.022 247)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#17191a",
+        "tonalRamp": [
+          "oklch(15% 0.002 229)",
+          "oklch(26% 0.003 229)",
+          "oklch(38% 0.004 229)",
+          "oklch(49% 0.004 229)",
+          "oklch(61% 0.003 229)",
+          "oklch(72% 0.003 229)",
+          "oklch(84% 0.002 229)",
+          "oklch(95% 0.001 229)"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#50574f",
+        "tonalRamp": [
+          "oklch(15% 0.007 142)",
+          "oklch(26% 0.012 142)",
+          "oklch(38% 0.016 142)",
+          "oklch(49% 0.016 142)",
+          "oklch(61% 0.015 142)",
+          "oklch(72% 0.012 142)",
+          "oklch(84% 0.007 142)",
+          "oklch(95% 0.003 142)"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "fondo": {
+        "role": "neutral",
+        "displayName": "Fondo",
+        "canonical": "#f4f6f2",
+        "tonalRamp": [
+          "oklch(15% 0.003 129)",
+          "oklch(26% 0.004 129)",
+          "oklch(38% 0.006 129)",
+          "oklch(49% 0.006 129)",
+          "oklch(61% 0.005 129)",
+          "oklch(72% 0.004 129)",
+          "oklch(84% 0.003 129)",
+          "oklch(95% 0.001 129)"
+        ]
+      },
+      "elegido": {
+        "role": "neutral",
+        "displayName": "Elegido",
+        "canonical": "#e6eadf",
+        "tonalRamp": [
+          "oklch(15% 0.007 123)",
+          "oklch(26% 0.011 123)",
+          "oklch(38% 0.015 123)",
+          "oklch(49% 0.015 123)",
+          "oklch(61% 0.014 123)",
+          "oklch(72% 0.011 123)",
+          "oklch(84% 0.007 123)",
+          "oklch(95% 0.003 123)"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#dde2d8",
+        "tonalRamp": [
+          "oklch(15% 0.006 129)",
+          "oklch(26% 0.011 129)",
+          "oklch(38% 0.014 129)",
+          "oklch(49% 0.014 129)",
+          "oklch(61% 0.014 129)",
+          "oklch(72% 0.011 129)",
+          "oklch(84% 0.006 129)",
+          "oklch(95% 0.003 129)"
+        ]
+      },
+      "linea-control": {
+        "role": "neutral",
+        "displayName": "Línea de control",
+        "canonical": "#7b8378",
+        "tonalRamp": [
+          "oklch(15% 0.009 137)",
+          "oklch(26% 0.014 137)",
+          "oklch(38% 0.019 137)",
+          "oklch(49% 0.019 137)",
+          "oklch(61% 0.018 137)",
+          "oklch(72% 0.014 137)",
+          "oklch(84% 0.009 137)",
+          "oklch(95% 0.004 137)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Destino en la etiqueta y llamado de carga."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de la vista o de la cola."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos dentro del caso."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto general."
+      },
+      "documento": {
+        "displayName": "Documento",
+        "purpose": "Texto del documento original."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nombre de los campos."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "salida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Curva de la reimpresión de la etiqueta."
+      },
+      {
+        "name": "imprimir",
+        "value": "620ms var(--salida)",
+        "purpose": "Descubre la etiqueta nueva de izquierda a derecha."
+      },
+      {
+        "name": "estado",
+        "value": "150ms",
+        "purpose": "Cambios de color en controles, filas y citas."
+      },
+      {
+        "name": "latir",
+        "value": "900ms ease-in-out infinite alternate",
+        "purpose": "Paso en curso mientras se procesa un documento."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "movil",
+        "value": "max-width: 859px"
+      },
+      {
+        "name": "compacto",
+        "value": "max-width: 1023px"
+      },
+      {
+        "name": "medio",
+        "value": "max-width: 1439px"
+      },
+      {
+        "name": "caso-700",
+        "value": "@container caso (max-width: 700px)"
+      },
+      {
+        "name": "caso-620",
+        "value": "@container caso (max-width: 620px)"
+      },
+      {
+        "name": "caso-580",
+        "value": "@container caso (max-width: 580px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Etiqueta del caso",
+      "kind": "custom",
+      "refersTo": "etiqueta-cara",
+      "description": "Firma del sistema: destino, paciente, prioridad y quién decidió. Se muestra con destino en duda.",
+      "html": "<div class=\"ds-impresora\"><header class=\"ds-etiqueta\"><div class=\"ds-cara\"><h2>Revisión Humana</h2><p class=\"ds-de\">Paciente sin identificar</p><p class=\"ds-alerta\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 4 2.5 20h19L12 4Zm0 6v4.5m0 2.6v.1\"/></svg> Posible urgencia clínica, sin confirmar</p></div><dl class=\"ds-franja\"><div class=\"ds-duda\"><dt>Prioridad</dt><dd>Urgente</dd><dd class=\"ds-nota\">Por alerta de los controles</dd></div><div><dt>Destino decidido por</dt><dd>Reglas fijas</dd></div></dl></header></div>",
+      "css": ".ds-impresora{font-family:'Schibsted Grotesk Variable','Helvetica Neue',Arial,sans-serif;container:ds-caso / inline-size;background:var(--elegido)}.ds-etiqueta{display:grid;grid-template-columns:minmax(0,1fr) 212px;min-height:268px;color:var(--papel);animation:ds-imprimir 620ms var(--salida)}.ds-etiqueta *{margin:0}@keyframes ds-imprimir{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}.ds-cara{padding:22px 24px;display:flex;flex-direction:column;background:repeating-linear-gradient(135deg,var(--revision) 0 14px,color-mix(in srgb,var(--revision) 86%,black) 14px 28px)}.ds-cara h2{margin-bottom:auto;padding-bottom:24px;font-size:4.25rem;line-height:.94;letter-spacing:-.04em;font-weight:800}.ds-de{font-size:1.375rem;font-weight:700;line-height:1.2;letter-spacing:-.01em}.ds-alerta{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:1.0625rem;font-weight:700}.ds-alerta svg{flex:none}.ds-franja{background:var(--tinta);display:flex;flex-direction:column}.ds-franja>div{padding:22px 20px}.ds-franja>div:first-child{flex:1}.ds-duda{background:repeating-linear-gradient(135deg,var(--tinta) 0 14px,#2b2f30 14px 28px)}.ds-franja dt{font-size:.8125rem;color:#c6ccc2}.ds-franja dd{font-size:1.3125rem;font-weight:700;line-height:1.15;letter-spacing:-.01em}.ds-franja .ds-nota{font-size:.875rem;font-weight:400;letter-spacing:0;line-height:1.35;margin-top:4px}@container ds-caso (max-width:580px){.ds-etiqueta{grid-template-columns:minmax(0,1fr);min-height:0}.ds-cara h2{font-size:clamp(2.25rem,12cqi,3.25rem);padding-bottom:36px}.ds-franja{flex-direction:row}.ds-franja>div{flex:1;padding-block:16px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}"
+    },
+    {
+      "name": "Botón de tinta",
+      "kind": "button",
+      "refersTo": "boton-tinta",
+      "description": "Acción principal.",
+      "html": "<button class=\"ds-boton-tinta\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 16V4m-5 5 5-5 5 5M4 20h16\"/></svg> Subir documento</button>",
+      "css": ".ds-boton-tinta{font-family:'Schibsted Grotesk Variable','Helvetica Neue',Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border:1.5px solid var(--tinta);border-radius:var(--radio);font-size:.9375rem;font-weight:700;cursor:pointer;transition:background-color 150ms,color 150ms;background:var(--tinta);color:var(--papel)}.ds-boton-tinta:is(:hover,:active){background:#33383a}.ds-boton-tinta:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}"
+    },
+    {
+      "name": "Botón de contorno",
+      "kind": "button",
+      "refersTo": "boton",
+      "description": "Acción secundaria.",
+      "html": "<button class=\"ds-boton\">Reenviar a otra área</button>",
+      "css": ".ds-boton{font-family:'Schibsted Grotesk Variable','Helvetica Neue',Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border:1.5px solid var(--tinta);border-radius:var(--radio);font-size:.9375rem;font-weight:700;cursor:pointer;transition:background-color 150ms,color 150ms;background:transparent;color:var(--tinta)}.ds-boton:hover{background:var(--tinta);color:var(--papel)}.ds-boton:active{background:#33383a;color:var(--papel)}.ds-boton:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}"
+    },
+    {
+      "name": "Campo con error",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Campo de texto con nombre visible; el error va en tinta y con ícono.",
+      "html": "<label class=\"ds-campo\"><span>Tu nombre</span><input aria-invalid=\"true\" aria-describedby=\"ds-error-nombre\"><p class=\"ds-error\" id=\"ds-error-nombre\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 4 2.5 20h19L12 4Zm0 6v4.5m0 2.6v.1\"/></svg> Escribí tu nombre. Queda como responsable del cambio.</p></label>",
+      "css": ".ds-campo{font-family:'Schibsted Grotesk Variable','Helvetica Neue',Arial,sans-serif;display:block;max-width:320px;color:var(--tinta);font-size:.9375rem;line-height:1.45}.ds-campo>span{display:block;font-size:.8125rem;font-weight:600;margin-bottom:4px}.ds-campo input{box-sizing:border-box;font:inherit;color:inherit;width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--linea-control);border-radius:var(--radio);background:var(--papel)}.ds-campo input:focus-visible{outline:2px solid var(--tinta);outline-offset:-1px}.ds-campo input[aria-invalid=true]{border:2.5px solid var(--tinta)}.ds-campo input[aria-invalid=true]:focus-visible{outline-width:3px;outline-offset:3px}.ds-error{display:flex;gap:8px;margin:8px 0 0;font-weight:700}.ds-error svg{flex:none}"
+    },
+    {
+      "name": "Colas de trabajo",
+      "kind": "nav",
+      "refersTo": "cola",
+      "description": "Navegación sobre lima con la cantidad de casos.",
+      "html": "<nav class=\"ds-colas\" aria-label=\"Colas de trabajo\"><a href=\"#\" aria-current=\"page\"><span>Todos los casos</span><b>7</b></a><a href=\"#\"><span>Urgencias</span><b>1</b></a><a href=\"#\"><span>Revisión Humana</span><b>3</b></a></nav>",
+      "css": ".ds-colas{font-family:'Schibsted Grotesk Variable','Helvetica Neue',Arial,sans-serif;background:var(--lima);padding:20px 16px;width:200px;color:var(--tinta)}.ds-colas a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 10px;border-radius:var(--radio);font-size:.9375rem;font-weight:500;color:inherit;text-decoration:none;transition:background-color 150ms}.ds-colas b{font-size:1.375rem;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}.ds-colas a:hover{background:var(--lima-hondo)}.ds-colas a[aria-current]{background:var(--tinta);color:var(--papel)}.ds-colas a:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}"
+    },
+    {
+      "name": "Filas de caso",
+      "kind": "custom",
+      "refersTo": "fila",
+      "description": "El tamaño de la fila expresa la urgencia clínica.",
+      "html": "<div class=\"ds-filas\"><a class=\"ds-fila ds-urgente\" href=\"#\"><i></i><strong>Paciente Demo Uno</strong><small>Hace 4 min</small><span>Informe de imágenes, Urgencias</span></a><a class=\"ds-fila ds-posible\" href=\"#\"><i></i><strong>Paciente Demo Cinco</strong><small>Hace 33 min</small><span>Orden de procedimiento, Revisión Humana</span><em><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 4 2.5 20h19L12 4Zm0 6v4.5m0 2.6v.1\"/></svg> Posible urgencia</em></a><a class=\"ds-fila\" href=\"#\"><i></i><strong>Paciente Demo Cuatro</strong><small>Hace 1 h</small><span>Informe de laboratorio, Historia Clínica</span></a></div>",
+      "css": ".ds-filas{font-family:'Schibsted Grotesk Variable','Helvetica Neue',Arial,sans-serif;background:var(--papel);max-width:400px;font-size:.9375rem;line-height:1.45}.ds-fila{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 12px;padding:14px 24px;border-top:1px solid var(--linea);color:var(--tinta);text-decoration:none;transition:background-color 150ms}.ds-fila i{width:14px;height:14px;margin-top:4px;background:var(--historia)}.ds-fila small{font-size:.8125rem;color:var(--tinta-2);padding-top:1px}.ds-fila span,.ds-fila em{grid-column:2/-1;color:var(--tinta-2)}.ds-fila em{display:flex;align-items:center;gap:6px;margin-top:4px;font-style:normal;font-weight:700;color:#b32611}.ds-fila:hover{background:var(--fondo)}.ds-fila:focus-visible{outline:3px solid var(--tinta);outline-offset:-4px}.ds-posible{padding-block:18px}.ds-posible strong{font-size:1.1875rem;line-height:1.2;letter-spacing:-.01em}.ds-posible i{background:repeating-linear-gradient(135deg,var(--revision) 0 3px,#b9b3e6 3px 5px)}.ds-urgente{background:var(--urgencias);color:var(--papel);padding-block:24px;border-color:var(--urgencias)}.ds-urgente strong{font-size:1.625rem;line-height:1.1;letter-spacing:-.03em}.ds-urgente :is(span,small){color:var(--papel)}.ds-urgente i{background:var(--papel);margin-top:7px}.ds-urgente:hover{background:#c42d17}.ds-urgente:focus-visible{outline-color:var(--papel);outline-offset:-8px}"
+    },
+    {
+      "name": "Opciones de destino",
+      "kind": "input",
+      "description": "Selección del nuevo destino; la elegida se llena con el color del área.",
+      "html": "<div class=\"ds-opciones\"><label style=\"--color:var(--farmacia)\"><input type=\"radio\" name=\"ds-destino\" checked><i></i>Farmacia Hospitalaria</label><label style=\"--color:var(--historia)\"><input type=\"radio\" name=\"ds-destino\"><i></i>Historia Clínica Electrónica</label></div>",
+      "css": ".ds-opciones{font-family:'Schibsted Grotesk Variable','Helvetica Neue',Arial,sans-serif;display:grid;gap:8px;font-size:.9375rem;color:var(--tinta)}.ds-opciones label{display:flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;padding:8px 14px;border:1px solid var(--linea-control);border-radius:var(--radio);background:var(--papel);font-weight:600;cursor:pointer;transition:background-color 150ms,color 150ms}.ds-opciones label:hover{background:var(--elegido)}.ds-opciones label:has(:checked){background:var(--color);border-color:var(--color);color:var(--papel)}.ds-opciones label:has(:focus-visible){outline:3px solid var(--tinta);outline-offset:2px}.ds-opciones input{width:18px;height:18px;margin:0;outline:none;accent-color:var(--tinta)}.ds-opciones :checked{accent-color:var(--papel)}.ds-opciones i{width:14px;height:14px;background:var(--color)}.ds-opciones label:has(:checked) i{background:var(--papel)}"
+    },
+    {
+      "name": "Cita enlazada",
+      "kind": "custom",
+      "refersTo": "cita",
+      "description": "Frase resaltada en el documento y botón que la ubica.",
+      "html": "<div class=\"ds-citas\"><p>Recomendación: <mark>valoración clínica urgente</mark>.</p><button>«valoración clínica urgente»</button> <button aria-pressed=\"true\">«Epicrisis»</button></div>",
+      "css": ".ds-citas{font-family:'Schibsted Grotesk Variable','Helvetica Neue',Arial,sans-serif;color:var(--tinta);background:var(--papel);padding:22px 24px}.ds-citas p{margin:0 0 14px;font-size:1.0625rem;line-height:1.7}.ds-citas mark{background:var(--lima);color:inherit;padding:2px 0}.ds-citas button{font:inherit;color:inherit;border:0;background:none;padding:4px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--lima-hondo);text-decoration-thickness:3px;text-underline-offset:4px}.ds-citas button:hover{text-decoration-color:var(--tinta)}.ds-citas button[aria-pressed=true]{background:var(--tinta);color:var(--lima);text-decoration:none;padding-inline:6px}.ds-citas button:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}"
+    },
+    {
+      "name": "Mensaje de error",
+      "kind": "custom",
+      "refersTo": "mensaje-error",
+      "description": "Error general en tinta con ícono.",
+      "html": "<p class=\"ds-mensaje\" role=\"alert\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linejoin=\"round\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 4 2.5 20h19L12 4Zm0 6v4.5m0 2.6v.1\"/></svg> <span>Subí un documento por vez.</span></p>",
+      "css": ".ds-mensaje{font-family:'Schibsted Grotesk Variable','Helvetica Neue',Arial,sans-serif;display:flex;gap:12px;margin:0;padding:14px 18px;background:var(--tinta);color:var(--papel);font-size:.9375rem;font-weight:600;line-height:1.45}.ds-mensaje svg{flex:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La caja de remedio",
+    "overview": "Cada caso se presenta como el frente de una caja de remedio de mediados del siglo XX: un plano de color, el destino en letra enorme y una franja de tinta con la prioridad y quién decidió. El color identifica el área y el tamaño indica la urgencia. La trama diagonal avisa que algo sigue en duda.\n\nEs una herramienta de guardia: densa, plana y directa. La lista, el documento y los datos se ven juntos para poder compararlos. Una sola familia tipográfica y muy pocos adornos dejan que la etiqueta sea lo más fuerte de la pantalla. El sistema rechaza el panel de tarjetas blancas con un acento turquesa.\n\nEl único movimiento con peso es la reimpresión de la etiqueta cuando cambia el destino. Los demás cambios de estado son transiciones de color de 150 ms.",
+    "keyCharacteristics": [
+      "Planos de color sin sombras.",
+      "Un color fijo por destino, con el nombre siempre escrito.",
+      "Trama diagonal para la duda.",
+      "Letra muy grande y compacta en el destino; texto chico y legible en el resto.",
+      "Tinta para las acciones, la selección y los errores."
+    ],
+    "rules": [
+      {
+        "name": "The Lime Boundary Rule",
+        "body": "La lima pertenece a la barra lateral y a las citas. No se usa en botones, etiquetas, avisos ni estados.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Destination, One Color Rule",
+        "body": "Cada destino tiene un color y ese color no significa otra cosa. El nombre del área siempre acompaña al color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Means Urgent Rule",
+        "body": "El rojo queda reservado para la urgencia clínica: el destino Urgencias y el aviso «Posible urgencia», que usa un rojo más oscuro (#b32611) para leerse en letra chica. Una gestión urgente se avisa en tinta y negrita.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Error Rule",
+        "body": "Un error se muestra en tinta, con ícono y texto en negrita. Nunca en rojo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Size Is Urgency Rule",
+        "body": "En la lista, la urgencia clínica agranda el nombre y la fila: 0.9375rem para un caso común, 1.1875rem para una posible urgencia y 1.625rem para Urgencias. Ese tamaño no se usa para destacar otra cosa.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heading Stands Alone Rule",
+        "body": "Un título no lleva una etiqueta chica encima. Un dato de apoyo va debajo. Los pares nombre y valor de la franja no son títulos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Plane Rule",
+        "body": "Ninguna superficie flota. El único `box-shadow` del código es un marco interior de tinta de 4px, sin desenfoque, que marca la fila urgente abierta; funciona como borde.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Radius Is for Controls Rule",
+        "body": "El radio de 4px dice que algo se puede operar. Una superficie que solo informa tiene esquinas rectas.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Hatch Means Doubt Rule",
+        "body": "La trama diagonal a 135 grados, en franjas de 14px, marca lo que no está resuelto: Revisión Humana, una posible urgencia sin confirmar, una prioridad que el documento no indica con claridad o un destino que todavía se está calculando. Nunca es decoración. En los cuadrados de 14px la trama es más fina, de 3px y 2px.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** mostrar en la etiqueta el destino, la prioridad con su origen y quién decidió.",
+      "**Do** escribir el nombre del destino junto a su color; el color solo no alcanza.",
+      "**Do** usar la trama cuando algo siga en duda, y explicar el motivo con texto.",
+      "**Do** agrandar la fila según la urgencia clínica.",
+      "**Do** mostrar los errores en tinta, con ícono, y decir qué hacer.",
+      "**Do** reimprimir la etiqueta de lado a lado solo cuando cambia el destino o entra un caso nuevo.",
+      "**Do** respetar el movimiento reducido: el resultado aparece sin animación."
+    ],
+    "donts": [
+      "**Don't** usar lima fuera de la barra lateral y las citas.",
+      "**Don't** usar el color de un destino como adorno o como estado general.",
+      "**Don't** usar rojo para errores, borrados o gestiones urgentes.",
+      "**Don't** usar la trama como textura.",
+      "**Don't** agregar sombras ni superficies flotantes.",
+      "**Don't** redondear etiquetas, documentos, filas o mensajes.",
+      "**Don't** poner una etiqueta chica encima de un título.",
+      "**Don't** mostrar una cita sin verificar con el mismo tratamiento que una hallada en el documento."
+    ]
+  }
+}
