@@ -1,0 +1,365 @@
+[
+  {
+    "documento_id": "mf-a7c2655bdde3794a980e7af37b20a3535ef59c9f0b3b94c8f485d5371ef6a1c6",
+    "archivo": "informe_tomografia_demo.pdf",
+    "minutos": 4,
+    "texto": "Informe de tomografía de tórax.\nPaciente: Paciente Demo Uno.\nHistoria clínica: DEMO-0001.\nHallazgo: tromboembolismo pulmonar agudo bilateral.\nRecomendación: valoración clínica urgente en guardia, de inmediato.\nInforma: Dra. Demo Rivas, MP 00001.",
+    "en_cola": true,
+    "datos_extraidos": {
+      "tipo_documento": "informe_imagenes",
+      "accion_principal": "documentar_atencion",
+      "evidencia_accion": [
+        "Informe de tomografía de tórax"
+      ],
+      "acciones_multiples": false,
+      "incidencias_criticas": [],
+      "paciente_nombre": "Paciente Demo Uno",
+      "paciente_identificador": "DEMO-0001",
+      "profesional_nombre": "Dra. Demo Rivas",
+      "profesional_matricula": "MP 00001",
+      "estudio_solicitado": null,
+      "medicamentos": [],
+      "prioridad_documentada": "urgente",
+      "estado_prioridad_documentada": "documentada",
+      "prioridad_sugerida": null,
+      "evidencia_prioridad": [
+        "valoración clínica urgente en guardia, de inmediato"
+      ],
+      "motivo_sugerencia": null,
+      "alcance_urgencia": "clinica",
+      "requiere_autorizacion": "desconocido",
+      "estado_autorizacion": "desconocida",
+      "evidencia_autorizacion": []
+    },
+    "decision_enrutamiento": {
+      "destino": "urgencias",
+      "prioridad_enrutamiento": "urgente",
+      "motivo": "Actuación clínica inmediata documentada.",
+      "alerta_urgencia": true,
+      "responsable_revision_autorizacion": null
+    }
+  },
+  {
+    "documento_id": "mf-e5f903f2ffbf8cbc1fa4325c2a86588297173b68b8a1ccd048e8c9d6cc87bcaa",
+    "archivo": "orden_camila_demo.png",
+    "minutos": 12,
+    "texto": null,
+    "en_cola": true,
+    "datos_extraidos": {
+      "tipo_documento": "orden_procedimiento",
+      "accion_principal": "gestionar_orden",
+      "evidencia_accion": [
+        "Estudio solicitado: ecografía abdominal"
+      ],
+      "acciones_multiples": false,
+      "incidencias_criticas": [],
+      "paciente_nombre": "Camila Demo",
+      "paciente_identificador": null,
+      "profesional_nombre": null,
+      "profesional_matricula": null,
+      "estudio_solicitado": "Ecografía abdominal",
+      "medicamentos": [],
+      "prioridad_documentada": null,
+      "estado_prioridad_documentada": "ausente",
+      "prioridad_sugerida": null,
+      "evidencia_prioridad": [],
+      "motivo_sugerencia": null,
+      "alcance_urgencia": null,
+      "requiere_autorizacion": "desconocido",
+      "estado_autorizacion": "desconocida",
+      "evidencia_autorizacion": []
+    },
+    "decision_enrutamiento": {
+      "destino": "revision_humana",
+      "prioridad_enrutamiento": null,
+      "motivo": "La orden no indica una prioridad ni aporta evidencia para sugerirla.",
+      "alerta_urgencia": false,
+      "responsable_revision_autorizacion": null
+    }
+  },
+  {
+    "documento_id": "mf-21c411878ddd986283392d588d26d8ca61df4fc942605085fd616226c5b662a0",
+    "archivo": "epicrisis_demo.pdf",
+    "minutos": 20,
+    "texto": "Epicrisis.\nPaciente: (dato ilegible).\nMotivo de internación: sepsis de foco urinario.\nEvolución: egreso con tratamiento por vía oral.\nControl por consultorio externo.",
+    "en_cola": true,
+    "datos_extraidos": {
+      "tipo_documento": "epicrisis",
+      "accion_principal": "documentar_atencion",
+      "evidencia_accion": [
+        "Epicrisis"
+      ],
+      "acciones_multiples": false,
+      "incidencias_criticas": [
+        "El nombre del paciente es ilegible.",
+        "El texto menciona un hallazgo crítico (sepsis) y la extracción no lo marcó como urgente."
+      ],
+      "paciente_nombre": null,
+      "paciente_identificador": null,
+      "profesional_nombre": null,
+      "profesional_matricula": null,
+      "estudio_solicitado": null,
+      "medicamentos": [],
+      "prioridad_documentada": null,
+      "estado_prioridad_documentada": "ausente",
+      "prioridad_sugerida": null,
+      "evidencia_prioridad": [],
+      "motivo_sugerencia": null,
+      "alcance_urgencia": "indeterminada",
+      "requiere_autorizacion": "desconocido",
+      "estado_autorizacion": "desconocida",
+      "evidencia_autorizacion": []
+    },
+    "decision_enrutamiento": {
+      "destino": "revision_humana",
+      "prioridad_enrutamiento": "urgente",
+      "motivo": "El nombre del paciente es ilegible. El texto menciona un hallazgo crítico (sepsis) y la extracción no lo marcó como urgente. Faltan datos para identificar al paciente. Falta el identificador del paciente para vincular el expediente. El alcance clínico de la urgencia requiere confirmación.",
+      "alerta_urgencia": true,
+      "responsable_revision_autorizacion": null
+    }
+  },
+  {
+    "documento_id": "mf-722ebbd037ddc1dad774b33fa95da20b2ec268589b61d048cf61bd11dc5150ca",
+    "archivo": "receta_demo.json",
+    "minutos": 26,
+    "texto": "Receta médica.\nPaciente: Paciente Demo Dos. Historia clínica: DEMO-0002.\nMedicamento: Medicamento Demo A, 500 mg, 14 comprimidos.\nDispensar de inmediato.\nDr. Demo Paz, MP 00002.",
+    "en_cola": true,
+    "datos_extraidos": {
+      "tipo_documento": "receta_medica",
+      "accion_principal": "dispensar_medicamento",
+      "evidencia_accion": [
+        "Receta médica",
+        "Medicamento Demo A, 500 mg, 14 comprimidos"
+      ],
+      "acciones_multiples": false,
+      "incidencias_criticas": [],
+      "paciente_nombre": "Paciente Demo Dos",
+      "paciente_identificador": "DEMO-0002",
+      "profesional_nombre": "Dr. Demo Paz",
+      "profesional_matricula": "MP 00002",
+      "estudio_solicitado": null,
+      "medicamentos": [
+        "Medicamento Demo A, 500 mg"
+      ],
+      "prioridad_documentada": "urgente",
+      "estado_prioridad_documentada": "documentada",
+      "prioridad_sugerida": null,
+      "evidencia_prioridad": [
+        "Dispensar de inmediato"
+      ],
+      "motivo_sugerencia": null,
+      "alcance_urgencia": "gestion",
+      "requiere_autorizacion": "desconocido",
+      "estado_autorizacion": "desconocida",
+      "evidencia_autorizacion": []
+    },
+    "decision_enrutamiento": {
+      "destino": "farmacia",
+      "prioridad_enrutamiento": "urgente",
+      "motivo": "Receta activa para dispensar medicamentos.",
+      "alerta_urgencia": false,
+      "responsable_revision_autorizacion": "farmacia"
+    }
+  },
+  {
+    "documento_id": "mf-c4f26477a2828d8f2a4816b3d91664201424531ec2de116ef4a50ac68eee3f9b",
+    "archivo": "orden_ecocardiograma_demo.json",
+    "minutos": 33,
+    "texto": "Orden de procedimiento.\nPaciente: Paciente Demo Cinco. Historia clínica: DEMO-0005.\nEstudio solicitado: ecocardiograma.\nPrioridad: rutinaria.\nObservaciones: realizar de inmediato.",
+    "en_cola": true,
+    "datos_extraidos": {
+      "tipo_documento": "orden_procedimiento",
+      "accion_principal": "gestionar_orden",
+      "evidencia_accion": [
+        "Estudio solicitado: ecocardiograma"
+      ],
+      "acciones_multiples": false,
+      "incidencias_criticas": [],
+      "paciente_nombre": "Paciente Demo Cinco",
+      "paciente_identificador": "DEMO-0005",
+      "profesional_nombre": null,
+      "profesional_matricula": null,
+      "estudio_solicitado": "Ecocardiograma",
+      "medicamentos": [],
+      "prioridad_documentada": null,
+      "estado_prioridad_documentada": "contradictoria",
+      "prioridad_sugerida": null,
+      "evidencia_prioridad": [
+        "Prioridad: rutinaria",
+        "realizar de inmediato"
+      ],
+      "motivo_sugerencia": null,
+      "alcance_urgencia": "clinica",
+      "requiere_autorizacion": "desconocido",
+      "estado_autorizacion": "desconocida",
+      "evidencia_autorizacion": []
+    },
+    "decision_enrutamiento": {
+      "destino": "revision_humana",
+      "prioridad_enrutamiento": "urgente",
+      "motivo": "El documento contiene prioridades contradictorias.",
+      "alerta_urgencia": true,
+      "responsable_revision_autorizacion": null
+    }
+  },
+  {
+    "documento_id": "mf-06ce5be7de84a952758a546d94325262a996ae0866ab6c28bb327991c3689705",
+    "archivo": "solicitud_resonancia_demo.pdf",
+    "minutos": 41,
+    "texto": "Solicitud de estudio complementario.\nPaciente: Paciente Demo Tres. Historia clínica: DEMO-0003.\nEstudio solicitado: resonancia de rodilla derecha.\nPrioridad: rutinaria, dentro de los 30 días.\nAutorización: en trámite.",
+    "en_cola": true,
+    "datos_extraidos": {
+      "tipo_documento": "solicitud_estudio_complementario",
+      "accion_principal": "gestionar_orden",
+      "evidencia_accion": [
+        "Estudio solicitado: resonancia de rodilla derecha"
+      ],
+      "acciones_multiples": false,
+      "incidencias_criticas": [],
+      "paciente_nombre": "Paciente Demo Tres",
+      "paciente_identificador": "DEMO-0003",
+      "profesional_nombre": null,
+      "profesional_matricula": null,
+      "estudio_solicitado": "Resonancia de rodilla derecha",
+      "medicamentos": [],
+      "prioridad_documentada": "rutinaria",
+      "estado_prioridad_documentada": "documentada",
+      "prioridad_sugerida": null,
+      "evidencia_prioridad": [
+        "Prioridad: rutinaria, dentro de los 30 días"
+      ],
+      "motivo_sugerencia": null,
+      "alcance_urgencia": null,
+      "requiere_autorizacion": "si",
+      "estado_autorizacion": "pendiente",
+      "evidencia_autorizacion": [
+        "Autorización: en trámite"
+      ]
+    },
+    "decision_enrutamiento": {
+      "destino": "autorizaciones",
+      "prioridad_enrutamiento": "rutinaria",
+      "motivo": "Orden o solicitud para gestión programable.",
+      "alerta_urgencia": false,
+      "responsable_revision_autorizacion": "autorizaciones"
+    }
+  },
+  {
+    "documento_id": "mf-c30f66a96a024b1e16214c8294d182b331a942bd45d62b54be180620d3a2c873",
+    "archivo": "laboratorio_demo.json",
+    "minutos": 64,
+    "texto": "Informe de laboratorio.\nPaciente: Paciente Demo Cuatro. Historia clínica: DEMO-0004.\nHemograma completo: valores dentro del rango de referencia.",
+    "en_cola": true,
+    "datos_extraidos": {
+      "tipo_documento": "informe_laboratorio",
+      "accion_principal": "documentar_atencion",
+      "evidencia_accion": [
+        "Informe de laboratorio"
+      ],
+      "acciones_multiples": false,
+      "incidencias_criticas": [],
+      "paciente_nombre": "Paciente Demo Cuatro",
+      "paciente_identificador": "DEMO-0004",
+      "profesional_nombre": null,
+      "profesional_matricula": null,
+      "estudio_solicitado": null,
+      "medicamentos": [],
+      "prioridad_documentada": null,
+      "estado_prioridad_documentada": "ausente",
+      "prioridad_sugerida": null,
+      "evidencia_prioridad": [],
+      "motivo_sugerencia": null,
+      "alcance_urgencia": null,
+      "requiere_autorizacion": "desconocido",
+      "estado_autorizacion": "desconocida",
+      "evidencia_autorizacion": []
+    },
+    "decision_enrutamiento": {
+      "destino": "historia_clinica",
+      "prioridad_enrutamiento": null,
+      "motivo": "Documento para incorporar al expediente.",
+      "alerta_urgencia": false,
+      "responsable_revision_autorizacion": null
+    }
+  },
+  {
+    "documento_id": "mf-25ce8b920c6d9c87f4fef9737c92a7f024f734a077779c90e151d0fe81a0227a",
+    "archivo": "informe_guardia_demo.pdf",
+    "minutos": 0,
+    "texto": "Informe de radiografía de tórax.\nPaciente: Paciente Demo Seis.\nHistoria clínica: DEMO-0006.\nHallazgo: neumotórax izquierdo.\nSe recomienda evaluación urgente en guardia.",
+    "en_cola": false,
+    "datos_extraidos": {
+      "tipo_documento": "informe_imagenes",
+      "accion_principal": "documentar_atencion",
+      "evidencia_accion": [
+        "Informe de radiografía de tórax"
+      ],
+      "acciones_multiples": false,
+      "incidencias_criticas": [],
+      "paciente_nombre": "Paciente Demo Seis",
+      "paciente_identificador": "DEMO-0006",
+      "profesional_nombre": null,
+      "profesional_matricula": null,
+      "estudio_solicitado": null,
+      "medicamentos": [],
+      "prioridad_documentada": "urgente",
+      "estado_prioridad_documentada": "documentada",
+      "prioridad_sugerida": null,
+      "evidencia_prioridad": [
+        "Se recomienda evaluación urgente en guardia"
+      ],
+      "motivo_sugerencia": null,
+      "alcance_urgencia": "clinica",
+      "requiere_autorizacion": "desconocido",
+      "estado_autorizacion": "desconocida",
+      "evidencia_autorizacion": []
+    },
+    "decision_enrutamiento": {
+      "destino": "urgencias",
+      "prioridad_enrutamiento": "urgente",
+      "motivo": "Actuación clínica inmediata documentada.",
+      "alerta_urgencia": true,
+      "responsable_revision_autorizacion": null
+    }
+  },
+  {
+    "documento_id": "mf-fcf3c7e4f25df5f1484c8c559bb6a9644095c9afccad66033337928e8922e0fe",
+    "archivo": "orden_control_demo.json",
+    "minutos": 0,
+    "texto": "Orden de procedimiento.\nPaciente: Paciente Demo Siete. Historia clínica: DEMO-0007.\nEstudio solicitado: ecografía de control.\nControl anual, sin síntomas.",
+    "en_cola": false,
+    "datos_extraidos": {
+      "tipo_documento": "orden_procedimiento",
+      "accion_principal": "gestionar_orden",
+      "evidencia_accion": [
+        "Estudio solicitado: ecografía de control"
+      ],
+      "acciones_multiples": false,
+      "incidencias_criticas": [],
+      "paciente_nombre": "Paciente Demo Siete",
+      "paciente_identificador": "DEMO-0007",
+      "profesional_nombre": null,
+      "profesional_matricula": null,
+      "estudio_solicitado": "Ecografía de control",
+      "medicamentos": [],
+      "prioridad_documentada": null,
+      "estado_prioridad_documentada": "ausente",
+      "prioridad_sugerida": "rutinaria",
+      "evidencia_prioridad": [
+        "Control anual, sin síntomas"
+      ],
+      "motivo_sugerencia": "Es un control anual y el documento aclara que no hay síntomas.",
+      "alcance_urgencia": null,
+      "requiere_autorizacion": "desconocido",
+      "estado_autorizacion": "desconocida",
+      "evidencia_autorizacion": []
+    },
+    "decision_enrutamiento": {
+      "destino": "autorizaciones",
+      "prioridad_enrutamiento": "rutinaria",
+      "motivo": "Orden o solicitud para gestión programable.",
+      "alerta_urgencia": false,
+      "responsable_revision_autorizacion": "autorizaciones"
+    }
+  }
+]
