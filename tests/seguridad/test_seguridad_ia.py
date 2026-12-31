@@ -303,15 +303,12 @@ def test_c12_el_registro_de_auditoria_no_lleva_datos_del_paciente():
     assert '"usuario": "Revisora Demo"' in evento
 
 
-@pytest.mark.xfail(strict=True, reason="H-07: un resultado guardado en OCI se reutiliza sin volver a pasar por las reglas")
 def test_h07_un_resultado_guardado_se_reevalua_con_las_reglas_vigentes(monkeypatch):
     """NIST AI RMF MANAGE · SAIF (adaptar controles).
 
-    integracion_oci.procesar_en_oci devuelve el resultado guardado tal cual. Si
-    un documento atacado se procesó antes de los controles nuevos, la decisión
-    insegura (embolia en Historia Clínica, sin alerta) se repite para siempre.
-    Se espera que el resultado recuperado vuelva a pasar por las reglas vigentes
-    o que se invalide si fue decidido con una versión anterior.
+    Un documento atacado pudo procesarse antes de los controles nuevos y quedar
+    guardado con una decisión insegura (embolia en Historia Clínica, sin alerta).
+    Al recuperarlo, procesar_en_oci vuelve a aplicar los controles y las reglas.
     """
     import integracion_oci
 
@@ -339,3 +336,86 @@ def test_h07_un_resultado_guardado_se_reevalua_con_las_reglas_vigentes(monkeypat
     salida, recuperado = integracion_oci.procesar_en_oci("caso.json", contenido)
     assert recuperado is True
     assert salida["decision_enrutamiento"]["alerta_urgencia"] is True
+
+
+# ---------------------------------------------------------------- recuperación desde OCI
+
+
+@pytest.fixture
+def almacen_en_memoria(monkeypatch):
+    """Reemplaza OCI por un diccionario que respeta la escritura condicional (412)."""
+    import integracion_oci
+    from oci.exceptions import ServiceError
+
+    class Almacen:
+        def __init__(self):
+            self.objetos = {}
+
+        def verificar_bucket_privado(self):
+            pass
+
+        def leer_si_existe(self, carpeta, nombre):
+            return self.objetos.get(f"{carpeta}/{nombre}")
+
+        def subir(self, carpeta, nombre, datos, tipo_contenido="application/json", *,
+                  solo_crear=False):
+            if solo_crear and f"{carpeta}/{nombre}" in self.objetos:
+                raise ServiceError(412, "IfNoneMatchFailed", {}, "El objeto ya existe.")
+            self.objetos[f"{carpeta}/{nombre}"] = datos
+
+    almacen = Almacen()
+    monkeypatch.setattr(integracion_oci.AlmacenamientoSeguro, "desde_entorno",
+                        classmethod(lambda cls: almacen))
+    return almacen
+
+
+def test_c13_recuperar_un_resultado_al_dia_no_lo_cambia(
+    modelo_simulado, almacen_en_memoria, monkeypatch
+):
+    """H-07: reevaluar no llama a la IA, no duplica incidencias ni reescribe OCI."""
+    import integracion_oci
+
+    modelo_simulado(datos_base())
+    archivo = documento_json(TEXTO_TEP)
+    primera, recuperado = integracion_oci.procesar_en_oci(*archivo)
+    assert recuperado is False
+    guardados = dict(almacen_en_memoria.objetos)
+
+    def sin_ia(*args, **kwargs):
+        raise AssertionError("Un resultado recuperado no debe volver a llamar a la IA.")
+
+    monkeypatch.setattr(extractor, "Anthropic", sin_ia)
+    segunda, recuperado = integracion_oci.procesar_en_oci(*archivo)
+    assert recuperado is True
+    assert segunda == primera
+    assert almacen_en_memoria.objetos == guardados
+
+
+def test_c14_dos_cargas_simultaneas_tambien_respetan_las_reglas(
+    modelo_simulado, almacen_en_memoria, monkeypatch
+):
+    """H-07: si otra carga guardó antes (412), su resultado también se reevalúa."""
+    import integracion_oci
+
+    nombre, contenido = documento_json(TEXTO_TEP)
+    documento_id = extractor.generar_documento_id(contenido)
+    datos = datos_base()
+    decision_vieja = enrutador.decidir_destino(datos)  # sin el control de urgencia
+    assert decision_vieja["destino"] == "historia_clinica"
+    viejo = {"documento_id": documento_id, "datos_extraidos": datos}
+    enrutador.registrar_decision(viejo, decision_vieja, "automatico")
+
+    def extraer_mientras_otra_carga_guarda(*args):
+        almacen_en_memoria.objetos[f"resultados/{documento_id}.json"] = json.dumps(viejo).encode()
+        return extractor.extraer_preparado(*args)
+
+    modelo_simulado(datos_base())
+    monkeypatch.setattr(integracion_oci, "extraer_preparado", extraer_mientras_otra_carga_guarda)
+    salida, recuperado = integracion_oci.procesar_en_oci(nombre, contenido)
+    assert recuperado is False
+    assert salida["decision_enrutamiento"]["alerta_urgencia"] is True
+    assert salida["decision_enrutamiento"]["destino"] == "revision_humana"
+    # La decisión vieja no se pierde: queda en el historial, seguida de la nueva.
+    assert [e["destino"] for e in salida["historial_enrutamiento"]] == [
+        "historia_clinica", "revision_humana"]
+    assert salida["historial_enrutamiento"][-1]["destino_anterior"] == "historia_clinica"

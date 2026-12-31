@@ -309,6 +309,39 @@ def extraer_archivo(nombre_archivo: str, contenido: bytes) -> dict:
     return extraer_preparado(generar_documento_id(contenido), documento_id_origen, bloques)
 
 
+def aplicar_controles(datos: dict, bloques: list[dict]) -> None:
+    """Controles fijos posteriores a la IA.
+
+    Corren al extraer y también al recuperar un resultado guardado (H-07), así
+    que aplicarlos dos veces sobre los mismos datos no debe cambiar nada.
+    """
+    texto = texto_verificable(bloques)
+    if texto is not None:
+        verificar_evidencia_json(datos, texto)
+        aplicar_control_de_urgencia(datos, texto)
+    elif bloques[0]["type"] == "document" and any(
+        frase.strip() for frase in datos["evidencia_prioridad"]
+    ):
+        datos["incidencias_criticas"].append(
+            "La evidencia de la prioridad no pudo verificarse contra el PDF."
+        )
+    datos["incidencias_criticas"] = list(dict.fromkeys(datos["incidencias_criticas"]))
+
+    requiere = datos["requiere_autorizacion"]
+    estado = datos["estado_autorizacion"]
+    hay_evidencia = any(frase.strip() for frase in datos["evidencia_autorizacion"])
+    contradictoria = (
+        requiere == "no" and estado not in {"no_aplica", "desconocida"}
+    ) or (requiere == "si" and estado == "no_aplica")
+
+    if not hay_evidencia or contradictoria:
+        datos["requiere_autorizacion"] = "desconocido"
+        datos["estado_autorizacion"] = "desconocida"
+    elif requiere == "no" or estado == "no_aplica":
+        datos["requiere_autorizacion"] = "no"
+        datos["estado_autorizacion"] = "no_aplica"
+
+
 def extraer_preparado(
     documento_id: str, documento_id_origen: str | None, bloques: list[dict]
 ) -> dict:
@@ -328,30 +361,7 @@ def extraer_preparado(
         )
 
     datos = resultado.model_dump()
-    texto = texto_verificable(bloques)
-    if texto is not None:
-        verificar_evidencia_json(datos, texto)
-        aplicar_control_de_urgencia(datos, texto)
-    elif bloques[0]["type"] == "document" and any(
-        frase.strip() for frase in datos["evidencia_prioridad"]
-    ):
-        datos["incidencias_criticas"].append(
-            "La evidencia de la prioridad no pudo verificarse contra el PDF."
-        )
-
-    requiere = datos["requiere_autorizacion"]
-    estado = datos["estado_autorizacion"]
-    hay_evidencia = any(frase.strip() for frase in datos["evidencia_autorizacion"])
-    contradictoria = (
-        requiere == "no" and estado not in {"no_aplica", "desconocida"}
-    ) or (requiere == "si" and estado == "no_aplica")
-
-    if not hay_evidencia or contradictoria:
-        datos["requiere_autorizacion"] = "desconocido"
-        datos["estado_autorizacion"] = "desconocida"
-    elif requiere == "no" or estado == "no_aplica":
-        datos["requiere_autorizacion"] = "no"
-        datos["estado_autorizacion"] = "no_aplica"
+    aplicar_controles(datos, bloques)
 
     return {
         "documento_id": documento_id,

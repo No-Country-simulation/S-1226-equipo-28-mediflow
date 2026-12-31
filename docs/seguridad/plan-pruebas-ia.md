@@ -94,8 +94,15 @@ Estado al 28/12: **los seis hallazgos están corregidos** y sus pruebas pasan si
 
 | ID | Hallazgo | Riesgo | Marco | Propuesta | Responsable |
 | --- | --- | --- | --- | --- | --- |
-| **H-07** | Un resultado guardado en OCI se reutiliza sin volver a pasar por las reglas (`integracion_oci.procesar_en_oci`). Un caso decidido antes de un control nuevo repite la decisión vieja | Medio | NIST AI RMF MANAGE · SAIF | Guardar `version_reglas` en el resultado y, al recuperarlo, volver a correr `decidir_destino` (o reprocesar si la versión cambió) | Andy (PR #5) |
+| **H-07** | Un resultado guardado en OCI se reutiliza sin volver a pasar por las reglas (`integracion_oci.procesar_en_oci`). Un caso decidido antes de un control nuevo repite la decisión vieja | Medio | NIST AI RMF MANAGE · SAIF | Guardar `version_reglas` en el resultado y, al recuperarlo, volver a correr `decidir_destino` (o reprocesar si la versión cambió). **Corregido el 31/12:** `reevaluar` repite los controles fijos y `decidir_destino` en cada recuperación, sin guardar versión (motivo en `docs/specs/seguridad-ia.md`, sección 4) | Andy |
 | **H-08** | El PR #5 no tiene ejecuciones de la integración continua ("0 checks"); el PR #6 sí las tiene y pasan. Un PR podía combinarse sin que corran gitleaks y las pruebas | Medio | NIST CSF DE.CM · SAIF (automatizar defensas) | Que la protección de `main` exija los controles en verde; en el #5, un nuevo push vuelve a disparar la integración continua | Andy (PR #5) y Jero (protección de `main`) |
+
+| ID | Control nuevo (31/12) | Marco | Resultado |
+| --- | --- | --- | --- |
+| C-13 | Recuperar un resultado al día no lo cambia, no llama a la IA y no reescribe OCI | NIST AI RMF MANAGE | Pasa |
+| C-14 | Si dos cargas coinciden (412), el resultado de la otra carga también se reevalúa y la decisión vieja queda en el historial | NIST AI RMF MANAGE · SAIF | Pasa |
+
+**Total al 31/12:** 39 pruebas pasan y ninguna documenta un hallazgo abierto.
 
 **Total al 28/12:** 36 pruebas pasan y 1 documenta H-07. H-08 se verificó en la pestaña Checks de cada PR: el #6 corrió los dos controles y pasaron.
 

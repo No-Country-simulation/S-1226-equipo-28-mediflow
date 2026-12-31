@@ -9,7 +9,7 @@ MediFlow recibe un documento en Streamlit, extrae datos con Claude, aplica regla
 - **Carga y extracción.** La app acepta PDF, PNG, JPG/JPEG y JSON. Claude Haiku 4.5 identifica el tipo de documento, la acción solicitada, los datos relevantes y las frases que respaldan la interpretación. Pydantic valida el JSON. Para entradas JSON, también se cotejan las citas de acción y prioridad con el texto de origen.
 - **Enrutamiento.** Las reglas en Python usan la acción del documento, los datos críticos y la prioridad. Distinguen la prioridad documentada de la sugerida por contexto, y la urgencia clínica de la urgencia de gestión. El estado de autorización acompaña el caso para que el área receptora lo revise. El JSON incluye el destino, el motivo, la alerta y el historial de decisiones.
 - **Identificación y persistencia.** El `documento_id` es `mf-` seguido del SHA-256 de los bytes del archivo. Un JSON de entrada conserva su ID como `documento_id_origen`. El módulo de almacenamiento de S1-04 verifica que el bucket sea privado. El original se guarda en `entrada/<documento_id>.<extensión>` y el resultado en `resultados/<documento_id>.json`.
-- **Recuperación.** Streamlit consulta OCI antes de llamar a Claude y verifica la huella del resultado recuperado. Las escrituras condicionales protegen los objetos existentes frente a sobrescrituras.
+- **Recuperación.** Streamlit consulta OCI antes de llamar a Claude y verifica la huella del resultado recuperado. Ese resultado vuelve a pasar por los controles fijos y las reglas vigentes; si la decisión cambia, la anterior queda en el historial. Las escrituras condicionales protegen los objetos existentes frente a sobrescrituras.
 
 ## Contratos JSON
 
@@ -108,7 +108,7 @@ Ejemplo del resultado guardado para la orden ficticia de Camila en PDF.
 flowchart TD
     archivo["Subir PDF, imagen o JSON"] --> id["Calcular el ID con SHA-256"]
     id --> oci{"¿Hay un resultado en OCI?"}
-    oci -->|"Sí"| recuperar["Verificar y mostrar el JSON guardado"]
+    oci -->|"Sí"| recuperar["Verificar el JSON guardado, aplicar las reglas vigentes y mostrarlo"]
     oci -->|"No existe"| original["Validar y guardar el original en OCI"]
     original --> triaje["Extraer con Claude y aplicar las reglas"]
     triaje --> salida["Guardar y mostrar el JSON final"]
