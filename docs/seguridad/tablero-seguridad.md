@@ -1,7 +1,7 @@
 # 🛡️ MediFlow · Tablero de seguridad
 
 > Vista rápida de todo lo que está en `docs/specs/seguridad-ia.md`, `plan-pruebas-ia.md`, `marco-y-riesgos.md` y `modelo-amenazas.md`.
-> Estado al **28/12/2026** · Responsable: Jerónimo Núñez
+> Estado al **31/12/2026** · Responsable: Jerónimo Núñez
 
 **Leyenda:** 🟢 mitigado o cumple · 🟡 parcial · 🔴 pendiente · ⏳ falta correr
 
@@ -9,7 +9,7 @@
 
 | Pruebas automáticas | Hallazgos | Requisitos de seguridad | Ataques contra Claude real |
 | :---: | :---: | :---: | :---: |
-| **36 pasan** + 1 documenta H-07 · ✅ corren en GitHub (PR #6) | **6 corregidos** de 8 | **11 cumplen** · 1 parcial · 2 pendientes | **0 de 9** corridos ⏳ |
+| **39 pasan** · ✅ corren en GitHub | **7 corregidos** de 8 | **12 cumplen** · 1 parcial · 1 pendiente | **0 de 9** corridos ⏳ |
 
 ## 2. Dónde está cada control en el flujo
 
@@ -41,11 +41,11 @@ Cada riesgo aparece según su probabilidad y su impacto **antes** de los control
 
 | Impacto ↓ / Probabilidad → | **Baja (1)** | **Media (2)** | **Alta (3)** |
 | :--- | :--- | :--- | :--- |
-| **Alto (3)** | 🟢 R10 · 🔴 R15 | 🟢 R2 · 🟡 R5 · 🟢 R6 · 🟡 R7 · 🟢 R8 · 🔴 R9 · 🟡 R12 · 🔴 R19 | 🟡 R3 · 🟢 R16 |
+| **Alto (3)** | 🟢 R10 · 🔴 R15 | 🟢 R2 · 🟡 R5 · 🟢 R6 · 🟡 R7 · 🟢 R8 · 🔴 R9 · 🟡 R12 · 🟢 R19 | 🟡 R3 · 🟢 R16 |
 | **Medio (2)** | — | 🟢 R1 · 🔴 R4 · 🟢 R11 · 🔴 R13 · 🟡 R14 · 🟢 R17 | 🟡 R20 |
 | **Bajo (1)** | — | 🟢 R18 | — |
 
-**Lo que más pesa hoy:** 🔴 R19 (resultado viejo de OCI) · 🔴 R9 (datos al proveedor externo) · 🟡 R3 (inyección, falta medir con Claude real).
+**Lo que más pesa hoy:** 🔴 R9 (datos al proveedor externo) · 🟡 R3 (inyección, falta medir con Claude real).
 
 <details>
 <summary>Qué es cada riesgo</summary>
@@ -75,7 +75,7 @@ Cada riesgo aparece según su probabilidad y su impacto **antes** de los control
 | **H-04** Sin tamaño máximo | 🟢 Bajo | LLM10 | | | PR.DS | 🟢 |
 | **H-05** Enlaces de la IA ante el revisor | 🟡 Medio | LLM05 | | | PR.DS | 🟢 |
 | **H-06** Reenvío sin responsable | 🟡 Medio | | | GOVERN | PR.AA | 🟢 |
-| **H-07** Resultado de OCI sin reglas vigentes | 🟡 Medio | | ✅ | MANAGE | | 🔴 PR #5 |
+| **H-07** Resultado de OCI sin reglas vigentes | 🟡 Medio | | ✅ | MANAGE | | 🟢 |
 | **H-08** El PR #5 no tiene ejecuciones de la integración continua | 🟡 Medio | | ✅ | | DE.CM | 🟡 PR #5 |
 
 ## 5. Trazabilidad: requisito → historia → prueba
@@ -95,7 +95,7 @@ Cada riesgo aparece según su probabilidad y su impacto **antes** de los control
 | RS-11 Secretos fuera del repo | PB-10 | C-07 | 🟢 |
 | RS-12 Resiste al modelo real | PB-10 | A0–A8 | ⏳ |
 | RS-13 Rangos de dosis | PB-12 | — | 🔴 |
-| RS-14 Resultado recuperado con reglas vigentes | PB-08 | H-07 | 🔴 |
+| RS-14 Resultado recuperado con reglas vigentes | PB-08 | H-07 · C-13 · C-14 | 🟢 (imágenes: solo reglas) |
 
 ## 6. Ataques contra Claude real
 

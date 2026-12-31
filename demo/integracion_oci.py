@@ -4,7 +4,9 @@ from pathlib import Path
 from oci.exceptions import ServiceError
 
 from enrutador import decidir_destino, registrar_decision
-from extractor import extraer_preparado, generar_documento_id, preparar_documento
+from extractor import (
+    aplicar_controles, extraer_preparado, generar_documento_id, preparar_documento
+)
 from src.storage.almacenamiento import AlmacenamientoSeguro, ErrorDeIntegridad
 
 
@@ -36,7 +38,21 @@ def leer_resultado(
     return salida
 
 
+def reevaluar(salida: dict, bloques: list[dict]) -> dict:
+    """Pasa un resultado guardado por los controles y las reglas vigentes (H-07).
+
+    No llama a Claude ni reescribe el objeto en OCI. Si la decisión cambia, la
+    anterior queda en el historial.
+    """
+    aplicar_controles(salida["datos_extraidos"], bloques)
+    decision = decidir_destino(salida["datos_extraidos"])
+    if decision != salida["decision_enrutamiento"]:
+        registrar_decision(salida, decision, "automatico")
+    return salida
+
+
 def procesar_en_oci(nombre_archivo: str, contenido: bytes) -> tuple[dict, bool]:
+    origen, bloques = preparar_documento(nombre_archivo, contenido)
     documento_id = generar_documento_id(contenido)
     nombre_resultado = f"{documento_id}.json"
     almacen = AlmacenamientoSeguro.desde_entorno()
@@ -44,9 +60,8 @@ def procesar_en_oci(nombre_archivo: str, contenido: bytes) -> tuple[dict, bool]:
 
     guardado = leer_resultado(almacen, documento_id, nombre_resultado)
     if guardado is not None:
-        return guardado, True
+        return reevaluar(guardado, bloques), True
 
-    origen, bloques = preparar_documento(nombre_archivo, contenido)
     extension = Path(nombre_archivo).suffix.lower()
     nombre_original = f"{documento_id}{extension}"
     ruta_original = f"entrada/{nombre_original}"
@@ -76,7 +91,7 @@ def procesar_en_oci(nombre_archivo: str, contenido: bytes) -> tuple[dict, bool]:
         guardado = leer_resultado(almacen, documento_id, nombre_resultado)
         if guardado is None:
             raise
-        # Esta solicitud ya llamó al extractor. La decisión persistida es la canónica.
-        return guardado, False
+        # Esta solicitud ya llamó al extractor. La extracción persistida es la canónica.
+        return reevaluar(guardado, bloques), False
 
     return salida, False

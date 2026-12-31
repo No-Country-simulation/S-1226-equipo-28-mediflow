@@ -99,7 +99,7 @@ Riesgos nuevos que aparecieron con la arquitectura v1 y las pruebas:
 |---|---|---|---|---|---|---|
 | R16 | Decisión | La urgencia depende solo de lo que diga la IA | 3 | 3 | Alto | Mitigado: control fijo de hallazgos críticos (H-01) |
 | R17 | Revisión humana | Un reenvío manual sin responsable | 2 | 2 | Medio | Mitigado: el reenvío exige quién lo hace (H-06) |
-| R19 | Almacenamiento | Un resultado viejo se reutiliza sin las reglas vigentes | 2 | 3 | Alto | Pendiente: H-07 (PR #5) |
+| R19 | Almacenamiento | Un resultado viejo se reutiliza sin las reglas vigentes | 2 | 3 | Alto | Mitigado: el resultado recuperado se reevalúa con los controles y reglas vigentes (H-07, C-13 y C-14) |
 | R20 | Repositorio | Un PR entra sin que corra la integración continua | 2 | 2 | Medio | Parcial: H-08; corre en el PR #6, falta exigirla para combinar en `main` |
 | R18 | Decisión | Falsos positivos del control fijo ("sin signos de infarto") | 2 | 1 | Bajo | Aceptado: el caso va a revisión humana, que es la falla del lado seguro |
 

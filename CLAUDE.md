@@ -58,16 +58,16 @@ No hay linter configurado. CI (`.github/workflows/seguridad.yml`) corre gitleaks
 
 Flujo, orquestado por `procesar_en_oci` en `demo/integracion_oci.py`:
 
-1. `documento_id` = `mf-` + SHA-256 de los bytes del archivo. Si ya existe `resultados/<documento_id>.json` en OCI, se devuelve ese resultado sin llamar a Claude ni volver a aplicar las reglas.
+1. `documento_id` = `mf-` + SHA-256 de los bytes del archivo. Si ya existe `resultados/<documento_id>.json` en OCI, no se llama a Claude: `reevaluar` repite los controles y las reglas vigentes sobre ese resultado y lo devuelve, sin reescribirlo en OCI.
 2. `preparar_documento` (`demo/extractor.py`) valida tipo real y tamaño, y quita caracteres invisibles en los JSON.
 3. El original se guarda en `entrada/`.
-4. `extraer_preparado` llama a Claude con salida estructurada (`DatosExtraidos`, Pydantic) y luego aplica controles deterministas: coteja las citas con el texto original y busca `HALLAZGOS_CRITICOS`.
+4. `extraer_preparado` llama a Claude con salida estructurada (`DatosExtraidos`, Pydantic) y luego `aplicar_controles` aplica los controles deterministas: coteja las citas con el texto original y busca `HALLAZGOS_CRITICOS`.
 5. `decidir_destino` (`demo/enrutador.py`), sin IA, elige entre los cinco `DESTINOS`. Cualquier motivo de duda lleva a `revision_humana`.
 6. El resultado se guarda en `resultados/`.
 
 Los controles posteriores al modelo se comunican con el enrutador agregando textos a `incidencias_criticas`: cualquier entrada en esa lista manda el caso a revisión humana.
 
-Las escrituras usan `solo_crear=True` (`if_none_match`). Un HTTP 412 significa que el objeto ya existía: es un caso esperado y el resultado persistido es el canónico.
+Las escrituras usan `solo_crear=True` (`if_none_match`). Un HTTP 412 significa que el objeto ya existía: es un caso esperado, la extracción persistida es la canónica y se reevalúa igual.
 
 El reenvío manual (`reenviar`) solo modifica la sesión de Streamlit; no se guarda en OCI.
 
@@ -88,7 +88,7 @@ Los módulos de `demo/` se importan entre sí sin prefijo (`from enrutador impor
 
 En `tests/seguridad/test_seguridad_ia.py`, `C-xx` son controles existentes y `H-xx` son hallazgos. Un hallazgo abierto se marca con `xfail(strict=True)`: al corregirlo, la suite falla hasta que se quita la marca. Actualizar también su estado en `docs/specs/seguridad-ia.md` y `docs/seguridad/`.
 
-Sigue abierto H-07: los resultados recuperados de OCI no vuelven a pasar por las reglas vigentes.
+Un control nuevo posterior al modelo va en `aplicar_controles` y tiene que poder repetirse sin cambiar el resultado: también corre al recuperar de OCI.
 
 ## Flujo de trabajo
 
